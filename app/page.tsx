@@ -163,38 +163,6 @@ function RoyalWeddingFigures() {
           <path d="M-9 64L-22 69M22 64L35 69" stroke="#b97870" strokeWidth="3"/>
         </g>
 
-        {/* Bride and groom: stylised miniature royal wedding portrait */}
-        <g className="royal-couple" transform="translate(600 590)">
-          {/* Groom */}
-          <g transform="translate(-70 0)">
-            <path d="M-42 135Q-45 65 -27 25Q0 0 27 25Q45 65 42 135Z" fill="url(#groomSherwani)" stroke="#b97870" strokeWidth="2.5"/>
-            <path d="M-28 45L0 80L28 45M0 80V135" fill="none" stroke="#9d5367" strokeWidth="2"/>
-            <path d="M-24 24Q-32 -10 -12 -29Q10 -43 28 -18Q36 0 24 26Z" fill="#b97870" stroke="#8e3154" strokeWidth="2"/>
-            <ellipse cx="0" cy="-8" rx="22" ry="27" fill="#d9a58f"/>
-            <path d="M-24 -22Q-8 -52 19 -35Q29 -27 27 -12Q8 -28 -5 -22Q-17 -16 -24 -22" fill="#8e3154"/>
-            <path d="M-25 -34Q0 -62 25 -34L18 -27H-18Z" fill="url(#royalGold)" stroke="#b97870" strokeWidth="2"/>
-            <circle cx="0" cy="-43" r="5" fill="#f6dfaa"/>
-            <path d="M-8 -2Q0 4 8 -2" fill="none" stroke="#8e5368" strokeWidth="1.5"/>
-            <path d="M-18 35L-4 47M18 35L4 47" stroke="#fff0df" strokeWidth="3"/>
-          </g>
-          {/* Bride */}
-          <g transform="translate(72 0)">
-            <path d="M-48 135Q-50 65 -27 24Q0 2 27 24Q50 65 48 135Z" fill="url(#brideSilk)" stroke="#b94e72" strokeWidth="2.5"/>
-            <path d="M-48 135Q-38 80 0 66Q38 80 48 135" fill="none" stroke="#c58b75" strokeWidth="2"/>
-            <path d="M-27 24Q-42 -2 -29 -29Q0 -60 29 -29Q42 -2 27 24" fill="#8e3154" stroke="#c58b75" strokeWidth="2"/>
-            <ellipse cx="0" cy="-8" rx="21" ry="26" fill="#e2b49e"/>
-            <path d="M-23 -19Q-10 -49 14 -39Q30 -31 25 -5Q12 -25 0 -25Q-12 -20 -23 -19" fill="#402a32"/>
-            <path d="M-31 -29Q0 -65 31 -29L26 -18H-26Z" fill="#b94e72" stroke="url(#royalGold)" strokeWidth="2"/>
-            <path d="M-28 -16Q-52 18 -55 84L-37 135H-24Q-35 69 -20 22M28 -16Q52 18 55 84L37 135H24Q35 69 20 22" fill="#b94e72" opacity=".72" stroke="#c58b75" strokeWidth="2"/>
-            <circle cx="0" cy="-2" r="3" fill="#8e3154"/>
-            <path d="M-8 0Q0 5 8 0" fill="none" stroke="#8e5368" strokeWidth="1.5"/>
-            <path d="M-15 26L0 45L15 26" fill="none" stroke="#f4dcae" strokeWidth="3"/>
-            <circle cx="0" cy="51" r="4" fill="#f6dfaa"/>
-          </g>
-          {/* Shared floral garland */}
-          <path d="M-45 42Q0 95 45 42" fill="none" stroke="#b94e72" strokeWidth="3"/>
-          {Array.from({length:9},(_,i)=><circle key={i} cx={-40+i*10} cy={55+Math.sin(i/8*Math.PI)*28} r="4.5" fill={i%2?"#fff0e6":"#d9a58f"} stroke="#c58b75" strokeWidth="1"/>)}
-        </g>
         {/* Small floral medallions at the lower edges */}
         <g fill="none" stroke="url(#royalGold)" strokeWidth="2" opacity=".75">
           <circle cx="95" cy="650" r="25"/><circle cx="95" cy="650" r="15"/>
