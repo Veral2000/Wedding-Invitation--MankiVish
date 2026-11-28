@@ -289,6 +289,9 @@ export default function Home() {
         <div className="story-card">
           <div className="story-monogram story-hashtag" aria-label="Wedding hashtag ManKiVish">
             <span className="story-hashtag-text">#ManKiVish</span>
+            <span className="story-hashtag-origin">
+              Born from Mansi, the bride&apos;s name, and Vishu, the groom&apos;s nickname.
+            </span>
           </div>
           <div className="story-copy">
             <p className="story-date">THE BEGINNING OF OUR STORY</p>
