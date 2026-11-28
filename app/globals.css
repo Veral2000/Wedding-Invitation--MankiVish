@@ -938,3 +938,65 @@ h2{color:#4d3027}
     font-size:clamp(70px,18vw,94px);
   }
 }
+
+
+/* Compact mobile story heading: keep the intro concise and bring the story card up. */
+@media (max-width: 680px) {
+  .story-section.section-pad {
+    padding: 44px 18px 48px;
+  }
+  .story-section .section-heading {
+    max-width: 370px;
+    margin: 0 auto 18px;
+  }
+  .story-section .section-heading .eyebrow {
+    margin: 0 0 10px;
+    font-size: 9px;
+    letter-spacing: 2.2px;
+  }
+  .story-section .section-heading h2 {
+    max-width: 360px;
+    margin: 0 auto;
+    font-size: clamp(26px, 7vw, 30px);
+    line-height: 1.17;
+    letter-spacing: -0.45px;
+    text-wrap: balance;
+  }
+  /* Hide the redundant three-symbol flourish; retain one small divider ornament. */
+  .story-section .section-heading:after {
+    display: none !important;
+  }
+  .story-section .heading-flourish {
+    font-size: 21px;
+    line-height: 1;
+    margin-top: 7px;
+  }
+  .story-section .story-monogram {
+    min-height: 116px;
+  }
+  .story-section .story-copy {
+    padding: 25px 22px;
+  }
+  .story-section .story-copy h3 {
+    font-size: 23px;
+    line-height: 1.28;
+    margin: 12px 0;
+  }
+  .story-section .story-copy > p:not(.story-date) {
+    font-size: 13px;
+    line-height: 1.72;
+  }
+}
+@media (max-width: 390px) {
+  .story-section.section-pad {
+    padding: 38px 16px 42px;
+  }
+  .story-section .section-heading h2 {
+    font-size: 25px;
+    line-height: 1.18;
+  }
+  .story-section .heading-flourish {
+    font-size: 19px;
+    margin-top: 5px;
+  }
+}
