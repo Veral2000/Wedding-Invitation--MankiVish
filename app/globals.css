@@ -1177,3 +1177,59 @@ h2{color:#4d3027}
     );
   }
 }
+
+
+/* Compact hashtag origin line beneath #ManKiVish in the existing Our Story panel. */
+.story-monogram.story-hashtag {
+  flex-direction:column !important;
+  justify-content:center !important;
+  gap:8px;
+  min-height:clamp(140px,18vw,190px);
+  padding:18px 14px 34px;
+  white-space:normal;
+}
+.story-hashtag .story-hashtag-text {
+  flex:0 0 auto;
+  line-height:1.05;
+}
+.story-hashtag .story-hashtag-origin {
+  display:block;
+  width:min(100%,440px);
+  margin:0 auto;
+  color:#765347;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(11px,1.15vw,13px);
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:.15px;
+  text-align:center;
+  white-space:normal;
+}
+.story-hashtag:after {
+  bottom:18px;
+}
+@media(max-width:680px) {
+  .story-monogram.story-hashtag {
+    min-height:136px !important;
+    gap:6px;
+    padding:15px 12px 29px;
+  }
+  .story-hashtag .story-hashtag-text {
+    font-size:clamp(38px,9vw,56px);
+  }
+  .story-hashtag .story-hashtag-origin {
+    max-width:320px;
+    font-size:11px;
+    line-height:1.42;
+    padding:0 5px;
+  }
+  .story-hashtag:after {
+    bottom:15px;
+  }
+}
+@media(max-width:390px) {
+  .story-hashtag .story-hashtag-origin {
+    font-size:10.5px;
+    line-height:1.4;
+  }
+}
