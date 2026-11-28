@@ -374,9 +374,9 @@ export default function Home() {
           {celebrationDays.map((day) => (
             <div className="event-day" key={day.date}>
               <div className="event-day-heading">
-                <span className="event-day-ornament">✳</span>
+                <span className="event-day-ornament">✳︎</span>
                 <h3>{day.date}</h3>
-                <span className="event-day-ornament">✳</span>
+                <span className="event-day-ornament">✳︎</span>
               </div>
               <div className="event-list">
                 {day.events.map((event) => (
