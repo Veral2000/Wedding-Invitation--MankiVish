@@ -142,7 +142,8 @@ const celebrationDays = [
     events: [
       {
         time: "1:30 PM Onwards",
-        title: "Engagement Ceremony & Lunch",
+        title: "Engagement",
+        hospitality: "Followed by a celebratory lunch",
         image: "/images/hero/Elegant%20Burgundy%20Rings%20and%20Floral%20Diamond.png",
         dressCode: "Festive Pastels",
         description: "Powder blue, blush pink, mauve, lavender, or peach",
@@ -153,7 +154,8 @@ const celebrationDays = [
       },
       {
         time: "5:30 PM Onwards",
-        title: "Mehendi Ceremony & Evening Snacks",
+        title: "Mehendi",
+        hospitality: "Evening refreshments to follow",
         image: "/images/hero/Elegant%20Maroon%20Mehendi%20Paisley%20and%20Henna%20Bowl.png",
         dressCode: "Vibrant & Breezy",
         description: "Fresh greens, coral, or florals",
@@ -161,7 +163,8 @@ const celebrationDays = [
       },
       {
         time: "7:30 PM Onwards",
-        title: "Sangeet Night & Dinner",
+        title: "Sangeet",
+        hospitality: "Dinner to follow",
         image: "/images/hero/Burgundy%20and%20Gold%20Sangeet%20Cocktails.png",
         dressCode: "Glam & Festive",
         description: "Emerald green, wine, rose gold, champagne, or lavender",
@@ -177,7 +180,8 @@ const celebrationDays = [
     events: [
       {
         time: "11:00 AM Onwards",
-        title: "Haldi & Lunch",
+        title: "Haldi",
+        hospitality: "Followed by lunch",
         image: "/images/hero/Elegant%20Burgundy%20and%20Gold%20Haldi%20Arrangement.png",
         dressCode: "Sunshine & Florals",
         description: "Yellow, marigold, peach, or floral prints",
@@ -185,7 +189,8 @@ const celebrationDays = [
       },
       {
         time: "7:30 PM Onwards",
-        title: "Wedding Ceremonies & Gala Dinner",
+        title: "Wedding Ceremonies",
+        hospitality: "Gala dinner to follow",
         image: "/images/hero/Elegant%20Burgundy%20and%20Gold%20Wedding%20Mandap.png",
         dressCode: "Festive Traditional",
         description: "Emerald green, royal blue, navy, mauve, or pastel pink",
@@ -331,6 +336,7 @@ export default function Home() {
                     <div className="event-card-content">
                       <div className="event-time">{event.time}</div>
                       <h4>{event.title}</h4>
+                      <p className="event-hospitality">{event.hospitality}</p>
                       <div className="event-dress-label">Dress Code · {event.dressCode}</div>
                       <p className="event-dress-description">{event.description}</p>
                       <div className="dress-swatches" aria-label={`Dress code colours: ${event.description}`}>
