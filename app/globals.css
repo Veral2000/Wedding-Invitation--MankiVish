@@ -73,6 +73,15 @@ h2 em{font-weight:400;color:var(--gold)}
 .venue-art{aspect-ratio:1;max-width:390px;width:100%;justify-self:center;border:1px solid var(--gold-light);padding:13px;transform:rotate(3deg);background:#f1e9db}
 .venue-art-inner{height:100%;border:1px solid #c9b58e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:var(--gold);transform:rotate(-3deg)}
 .venue-art-inner span{font-family:'Playfair Display',serif;font-size:42px;text-align:center;line-height:1.05;color:#766143}.venue-art-inner small{font-size:10px;letter-spacing:3px}
+.venue-map-panel{grid-column:1/-1;margin-top:12px}
+.venue-map-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:18px}
+.venue-map-heading .eyebrow{margin-bottom:8px}
+.venue-map-heading h3{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(23px,3vw,32px);color:var(--ink)}
+.venue-map-heading h3 em{color:var(--gold);font-weight:400}
+.venue-map-heading>a{color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold-light);padding-bottom:6px;white-space:nowrap}
+.venue-map-frame{height:360px;border:1px solid var(--gold-light);padding:8px;background:#f1e9db}
+.venue-map-frame iframe{display:block;width:100%;height:100%;border:0}
+
 .rsvp-section{background:#f1ebe1}
 .rsvp-form{max-width:720px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .rsvp-form label{display:flex;flex-direction:column;gap:9px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#776a5b}
