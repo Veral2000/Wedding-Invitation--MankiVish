@@ -242,10 +242,10 @@ export default function Home() {
           <span className="brand-mark">M<span>&</span>V</span>
           <span className="brand-name">MankiVish</span>
         </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"}>
           <span /><span />
         </button>
-        <nav className={menuOpen ? "main-nav nav-open" : "main-nav"}>
+        <nav id="primary-navigation" className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
           {navItems.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
@@ -374,8 +374,8 @@ export default function Home() {
           <p className="section-intro">Your presence would mean the world to us. Please let us know if you can make it.</p>
         </div>
         <form className="rsvp-form" onSubmit={submitRsvp}>
-          <label>Your name<input required value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Full name" maxLength={100} /></label>
-          <label>Mobile number<input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your contact number" maxLength={20} /></label>
+          <label>Your name<input autoComplete="name" required value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Full name" maxLength={100} /></label>
+          <label>Mobile number<input autoComplete="tel" inputMode="tel" required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your contact number" maxLength={20} /></label>
           <label>Will you be joining us?
             <select value={attendance} onChange={(e) => setAttendance(e.target.value)}>
               <option value="joyfully-accept">Joyfully accepts</option>
