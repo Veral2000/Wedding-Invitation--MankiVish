@@ -1233,3 +1233,22 @@ h2{color:#4d3027}
     line-height:1.4;
   }
 }
+
+/* Keep ceremony names primary and hospitality details understated. */
+.event-card .event-hospitality {
+  position:relative;
+  margin:-10px 0 19px;
+  color:#76675a;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  font-style:italic;
+  line-height:1.55;
+  letter-spacing:.15px;
+}
+@media(max-width:600px) {
+  .event-card .event-hospitality {
+    margin-top:-8px;
+    margin-bottom:16px;
+    font-size:11px;
+  }
+}
