@@ -311,7 +311,7 @@ h2{color:#593744}
 .hero-mughal .name-first,.hero-mughal .name-second{ text-shadow:0 3px 0 rgba(255,250,247,.9),0 8px 25px rgba(142,49,84,.13)}
 .hero-mughal .hero-content:before,.hero-mughal .hero-content:after{z-index:-1}
 @keyframes royal-art-arrive{0%{opacity:0;transform:scale(1.07);filter:blur(5px)}100%{opacity:.78;transform:scale(1);filter:blur(0)}}
-@keyframes peacock-proud{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1deg)}}50%{transform:translateY(-5px)}}
+@keyframes peacock-proud{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1deg)}}
 @media(max-width:900px){
  .royal-figures{opacity:.44}
  .royal-figures svg{width:min(138vw,1100px);max-width:none;height:auto;max-height:92%;left:50%;top:52%;transform:translate(-50%,-50%)}
