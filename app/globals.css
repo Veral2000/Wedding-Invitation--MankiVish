@@ -857,3 +857,33 @@ h2{color:#4d3027}
     background-repeat: no-repeat !important;
   }
 }
+
+/* Final phone viewport fit: bring the invitation copy directly below the couple
+   and keep the names/date/CTA visible without an initial scroll. */
+@media (max-width: 680px) {
+  .hero-watercolor {
+    height: clamp(640px, calc(100svh - 82px), 820px) !important;
+    min-height: 640px !important;
+    max-height: 820px !important;
+  }
+
+  .hero-watercolor .watercolor-copy {
+    bottom: 22px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .hero-watercolor .watercolor-overline {
+    margin-bottom: 4px !important;
+  }
+
+  .hero-watercolor .watercolor-divider {
+    margin-top: 3px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .hero-watercolor .watercolor-location {
+    margin-top: 3px !important;
+    margin-bottom: 9px !important;
+  }
+}
