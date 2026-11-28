@@ -236,7 +236,6 @@ export default function Home() {
 
   return (
     <main>
-      <PetalShower />
       <header className="site-header">
         <a className="brand" href="#home" aria-label="MankiVish home">
           <span className="brand-mark">M<span>&</span>V</span>
@@ -256,6 +255,7 @@ export default function Home() {
 
       <section className="hero hero-mughal hero-watercolor" id="home">
         <MandapArtwork />
+        <PetalShower />
         <div className="watercolor-vignette" aria-hidden="true" />
         <div className="hero-content watercolor-copy">
           <p className="watercolor-overline hero-reveal reveal-one">WITH THE BLESSINGS OF OUR FAMILIES</p>
@@ -281,7 +281,11 @@ export default function Home() {
           <span className="heading-flourish">❧</span>
         </div>
         <div className="story-card">
-          <div className="story-monogram">M<span>&</span>V</div>
+          <div className="story-monogram" aria-label="M and V">
+            <span className="monogram-letter">M</span>
+            <span className="monogram-ampersand">&amp;</span>
+            <span className="monogram-letter">V</span>
+          </div>
           <div className="story-copy">
             <p className="story-date">THE BEGINNING OF OUR STORY</p>
             <h3>Some stories are written in the stars.</h3>
