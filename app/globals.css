@@ -442,3 +442,91 @@ h2{color:#4d3027}
 @media(prefers-reduced-motion:reduce){
  .mandap-artwork,.mandap-illustration,.mandap-glow{animation:none!important}
 }
+
+
+/* Watercolor invitation hero: replace all vector mandap layers with the full-bleed artwork */
+.hero-watercolor{
+  position:relative;
+  min-height:calc(100svh - 68px);
+  height:max(760px,calc(100svh - 68px));
+  max-height:1100px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#f7ecd8;
+}
+.hero-watercolor:before,.hero-watercolor:after{display:none!important}
+.hero-watercolor .watercolor-mandap{
+  position:absolute;inset:0;z-index:0;display:block;overflow:hidden;
+  opacity:1;animation:none;
+}
+.hero-watercolor .mandap-glow,.hero-watercolor .mandap-floor{display:none}
+.hero-watercolor .mandap-image{
+  position:absolute;inset:0;
+  background-image:url('/images/mankivish-watercolor-mandap.webp');
+  background-repeat:no-repeat;background-position:center center;
+  background-size:cover;
+  transform:scale(1.002);
+}
+.hero-watercolor .watercolor-vignette{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,248,233,.04) 0%,transparent 45%,rgba(255,247,231,.04) 100%);
+}
+.hero-watercolor .watercolor-copy{
+  position:absolute;z-index:3;left:0;right:0;bottom:3.2%;
+  width:min(760px,94%);max-width:760px;margin:0 auto;padding:0 18px;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  text-align:center;background:none!important;text-shadow:none;
+  transform:none!important;
+}
+.watercolor-overline{
+  margin:0 0 7px;color:#7a271e;font-family:'DM Sans',sans-serif;
+  font-size:10px;font-weight:600;letter-spacing:3.2px;
+}
+.watercolor-names{
+  margin:0;color:#4b1b17;font-family:'Great Vibes','Brush Script MT',cursive;
+  font-size:clamp(58px,7.2vw,104px);font-weight:400;line-height:1.02;
+  letter-spacing:0;text-shadow:0 1px 0 rgba(255,248,233,.5);
+  white-space:nowrap;
+}
+.watercolor-names span{color:#8e281f;font-family:'Playfair Display',serif;font-size:.56em;font-style:italic;padding:0 .12em}
+.watercolor-divider{display:flex;align-items:center;gap:14px;margin:8px 0 12px;color:#9b2c21}
+.watercolor-divider span{width:clamp(52px,9vw,130px);height:1px;background:linear-gradient(90deg,transparent,#9d6a36)}
+.watercolor-divider span:last-child{transform:rotate(180deg)}
+.watercolor-date{
+  margin:0;color:#4b1b17;font-family:'Playfair Display',serif;
+  font-size:clamp(17px,2vw,25px);letter-spacing:7px;font-weight:600;
+}
+.watercolor-location{
+  margin:7px 0 17px;color:#5c2b20;font-family:'DM Sans',sans-serif;
+  font-size:11px;letter-spacing:3px;font-weight:600;
+}
+.watercolor-location i{font-style:normal;color:#a52c22;padding:0 10px}
+.watercolor-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  padding:13px 30px;border:2px solid #c89b4c;border-radius:999px;
+  background:linear-gradient(180deg,#a92d22,#741b17);color:#fff3dc;
+  box-shadow:0 3px 0 #5d1915,0 5px 13px rgba(75,27,18,.22);
+  font-family:'Playfair Display',serif;font-size:13px;font-weight:600;
+  letter-spacing:1.6px;text-decoration:none;transition:transform .2s,box-shadow .2s;
+}
+.watercolor-cta:hover{transform:translateY(-2px);box-shadow:0 5px 0 #5d1915,0 9px 18px rgba(75,27,18,.25)}
+.hero-watercolor .hero-reveal{opacity:1;animation:watercolor-rise .8s ease both}
+.hero-watercolor .reveal-one{animation-delay:.15s}
+.hero-watercolor .reveal-three{animation-delay:.3s}
+.hero-watercolor .reveal-four{animation-delay:.45s}
+.hero-watercolor .reveal-five{animation-delay:.6s}
+.hero-watercolor .reveal-six{animation-delay:.75s}
+@keyframes watercolor-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+  .hero-watercolor{height:calc(100svh - 64px);min-height:720px;max-height:none}
+  .hero-watercolor .mandap-image{background-size:auto 100%;background-position:center top}
+  .hero-watercolor .watercolor-copy{bottom:4%;width:96%;padding:0 8px}
+  .watercolor-overline{font-size:8px;letter-spacing:2px}
+  .watercolor-names{font-size:clamp(48px,12vw,70px)}
+  .watercolor-date{font-size:16px;letter-spacing:4px}
+  .watercolor-location{font-size:9px;letter-spacing:1.8px;margin-bottom:14px}
+  .watercolor-cta{font-size:10px;padding:11px 20px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-watercolor .hero-reveal{animation:none!important}
+}
