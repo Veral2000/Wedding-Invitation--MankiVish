@@ -305,15 +305,13 @@ h2{color:#593744}
 }
 .royal-peacock{transform-box:fill-box;transform-origin:center bottom;animation:peacock-proud 7s ease-in-out infinite}
 .peacock-right{animation-delay:-3.5s}
-.royal-couple{transform-box:fill-box;transform-origin:center bottom;animation:couple-float 8s ease-in-out infinite}
 .hero-mughal .hero-content{z-index:4}
 .hero-mughal .hero-ornament,.hero-mughal .hero-frame-corner,.hero-mughal .hero-side-note,.hero-mughal .hero-bottom-note{z-index:5}
 .hero-mughal .hero-content{background:radial-gradient(ellipse at center,rgba(255,250,247,.72) 0%,rgba(255,250,247,.42) 50%,transparent 77%)}
 .hero-mughal .name-first,.hero-mughal .name-second{ text-shadow:0 3px 0 rgba(255,250,247,.9),0 8px 25px rgba(142,49,84,.13)}
 .hero-mughal .hero-content:before,.hero-mughal .hero-content:after{z-index:-1}
 @keyframes royal-art-arrive{0%{opacity:0;transform:scale(1.07);filter:blur(5px)}100%{opacity:.78;transform:scale(1);filter:blur(0)}}
-@keyframes peacock-proud{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1deg)}}
-@keyframes couple-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes peacock-proud{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1deg)}}50%{transform:translateY(-5px)}}
 @media(max-width:900px){
  .royal-figures{opacity:.44}
  .royal-figures svg{width:min(138vw,1100px);max-width:none;height:auto;max-height:92%;left:50%;top:52%;transform:translate(-50%,-50%)}
@@ -322,10 +320,9 @@ h2{color:#593744}
  .royal-figures{opacity:.30;align-items:center}
  .royal-figures svg{width:155vw;height:auto;max-height:78%;left:50%;top:56%;transform:translate(-50%,-50%)}
  .royal-peacock{animation:none}
- .royal-couple{opacity:.72}
  .hero-mughal .hero-content{background:radial-gradient(ellipse at center,rgba(255,250,247,.84) 0%,rgba(255,250,247,.62) 56%,transparent 80%)}
 }
 @media(prefers-reduced-motion:reduce){
- .royal-figures,.royal-peacock,.royal-couple{animation:none!important;transform:none!important;filter:none!important}
+ .royal-figures,.royal-peacock{animation:none!important;transform:none!important;filter:none!important}
  .royal-figures{opacity:.72}
 }
