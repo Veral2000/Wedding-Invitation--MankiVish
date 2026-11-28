@@ -369,12 +369,6 @@ export default function Home() {
             sizes="(max-width: 680px) 82vw, 390px"
             className="venue-art-image"
           />
-          <div className="venue-art-overlay" aria-hidden="true" />
-          <div className="venue-art-inner">
-            <Flower2 size={48} />
-            <span>The Krati<br />Resorts</span>
-            <small>BAREILLY · 27–28 FEB 2027</small>
-          </div>
         </div>
         <div className="venue-map-panel">
           <div className="venue-map-heading">
