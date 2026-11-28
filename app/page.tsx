@@ -100,6 +100,112 @@ function MandapArtwork() {
   );
 }
 
+function RoyalWeddingFigures() {
+  return (
+    <div className="royal-figures" aria-hidden="true">
+      <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f0d4b0" />
+            <stop offset=".5" stopColor="#b97870" />
+            <stop offset="1" stopColor="#8e3154" />
+          </linearGradient>
+          <linearGradient id="brideSilk" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fff1e9" />
+            <stop offset="1" stopColor="#d99aaa" />
+          </linearGradient>
+          <linearGradient id="groomSherwani" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f4dfc5" />
+            <stop offset="1" stopColor="#b87962" />
+          </linearGradient>
+        </defs>
+
+        {/* Hanging floral strings and a central crystal-inspired chandelier */}
+        <g fill="none" stroke="url(#royalGold)" strokeWidth="2.2" opacity=".8">
+          <path d="M300 0Q300 100 335 145M900 0Q900 100 865 145M600 0V105" />
+          <path d="M285 0Q290 80 300 112M915 0Q910 80 900 112" strokeDasharray="3 7"/>
+        </g>
+        <g fill="#c58b75" opacity=".8">
+          {Array.from({length:9},(_,i)=><circle key={`h1-${i}`} cx={300+i*4.5} cy={115+i*7} r={i%3===0?5:3}/>)}
+          {Array.from({length:9},(_,i)=><circle key={`h2-${i}`} cx={900-i*4.5} cy={115+i*7} r={i%3===0?5:3}/>)}
+        </g>
+        <g transform="translate(600 120)" stroke="url(#royalGold)" fill="none" strokeWidth="2">
+          <path d="M0 0V48M-38 25Q0 60 38 25M-25 38L-12 65H12L25 38" />
+          <path d="M-12 65L0 83L12 65" fill="#f4d9b5" />
+          <circle cy="88" r="7" fill="#fff1c9"/>
+        </g>
+
+        {/* Symmetrical ornamental peacocks */}
+        <g className="royal-peacock peacock-left" transform="translate(235 500)">
+          <path d="M-4 50Q-115 -15 -95 -150Q-20 -112 0 -25Q20 -112 95 -150Q115 -15 4 50" fill="#b94e72" opacity=".16" stroke="url(#royalGold)" strokeWidth="3"/>
+          {Array.from({length:7},(_,i)=>{
+            const x=-84+i*28;
+            const y=-105+Math.abs(3-i)*10;
+            return <g key={i} transform={`translate(${x} ${y}) rotate(${(i-3)*9})`}><path d="M0 0Q-18 -40 0 -68Q18 -40 0 0" fill="none" stroke="url(#royalGold)" strokeWidth="2.5"/><ellipse cy="-43" rx="5" ry="9" fill="#287b75" opacity=".65"/><ellipse cy="-43" rx="2" ry="5" fill="#e9c68f"/></g>;
+          })}
+          <path d="M0 35Q-42 10 -24 -35Q-8 -60 12 -42Q31 -20 8 0Q42 -25 50 4Q56 33 20 45Z" fill="#287b75" stroke="url(#royalGold)" strokeWidth="3"/>
+          <path d="M7 -39Q-2 -63 13 -72Q29 -75 30 -57L23 -47M14 -67L7 -84M14 -67L27 -83" fill="none" stroke="url(#royalGold)" strokeWidth="3" strokeLinecap="round"/>
+          <circle cx="19" cy="-57" r="3" fill="#f5d99b"/>
+          <path d="M2 42L-6 63M17 42L23 63" stroke="#b97870" strokeWidth="3"/>
+          <path d="M-9 64L-22 69M22 64L35 69" stroke="#b97870" strokeWidth="3"/>
+        </g>
+        <g className="royal-peacock peacock-right" transform="translate(965 500) scale(-1 1)">
+          <path d="M-4 50Q-115 -15 -95 -150Q-20 -112 0 -25Q20 -112 95 -150Q115 -15 4 50" fill="#b94e72" opacity=".16" stroke="url(#royalGold)" strokeWidth="3"/>
+          {Array.from({length:7},(_,i)=>{
+            const x=-84+i*28;
+            const y=-105+Math.abs(3-i)*10;
+            return <g key={i} transform={`translate(${x} ${y}) rotate(${(i-3)*9})`}><path d="M0 0Q-18 -40 0 -68Q18 -40 0 0" fill="none" stroke="url(#royalGold)" strokeWidth="2.5"/><ellipse cy="-43" rx="5" ry="9" fill="#287b75" opacity=".65"/><ellipse cy="-43" rx="2" ry="5" fill="#e9c68f"/></g>;
+          })}
+          <path d="M0 35Q-42 10 -24 -35Q-8 -60 12 -42Q31 -20 8 0Q42 -25 50 4Q56 33 20 45Z" fill="#287b75" stroke="url(#royalGold)" strokeWidth="3"/>
+          <path d="M7 -39Q-2 -63 13 -72Q29 -75 30 -57L23 -47M14 -67L7 -84M14 -67L27 -83" fill="none" stroke="url(#royalGold)" strokeWidth="3" strokeLinecap="round"/>
+          <circle cx="19" cy="-57" r="3" fill="#f5d99b"/>
+          <path d="M2 42L-6 63M17 42L23 63" stroke="#b97870" strokeWidth="3"/>
+          <path d="M-9 64L-22 69M22 64L35 69" stroke="#b97870" strokeWidth="3"/>
+        </g>
+
+        {/* Bride and groom: stylised miniature royal wedding portrait */}
+        <g className="royal-couple" transform="translate(600 590)">
+          {/* Groom */}
+          <g transform="translate(-70 0)">
+            <path d="M-42 135Q-45 65 -27 25Q0 0 27 25Q45 65 42 135Z" fill="url(#groomSherwani)" stroke="#b97870" strokeWidth="2.5"/>
+            <path d="M-28 45L0 80L28 45M0 80V135" fill="none" stroke="#9d5367" strokeWidth="2"/>
+            <path d="M-24 24Q-32 -10 -12 -29Q10 -43 28 -18Q36 0 24 26Z" fill="#b97870" stroke="#8e3154" strokeWidth="2"/>
+            <ellipse cx="0" cy="-8" rx="22" ry="27" fill="#d9a58f"/>
+            <path d="M-24 -22Q-8 -52 19 -35Q29 -27 27 -12Q8 -28 -5 -22Q-17 -16 -24 -22" fill="#8e3154"/>
+            <path d="M-25 -34Q0 -62 25 -34L18 -27H-18Z" fill="url(#royalGold)" stroke="#b97870" strokeWidth="2"/>
+            <circle cx="0" cy="-43" r="5" fill="#f6dfaa"/>
+            <path d="M-8 -2Q0 4 8 -2" fill="none" stroke="#8e5368" strokeWidth="1.5"/>
+            <path d="M-18 35L-4 47M18 35L4 47" stroke="#fff0df" strokeWidth="3"/>
+          </g>
+          {/* Bride */}
+          <g transform="translate(72 0)">
+            <path d="M-48 135Q-50 65 -27 24Q0 2 27 24Q50 65 48 135Z" fill="url(#brideSilk)" stroke="#b94e72" strokeWidth="2.5"/>
+            <path d="M-48 135Q-38 80 0 66Q38 80 48 135" fill="none" stroke="#c58b75" strokeWidth="2"/>
+            <path d="M-27 24Q-42 -2 -29 -29Q0 -60 29 -29Q42 -2 27 24" fill="#8e3154" stroke="#c58b75" strokeWidth="2"/>
+            <ellipse cx="0" cy="-8" rx="21" ry="26" fill="#e2b49e"/>
+            <path d="M-23 -19Q-10 -49 14 -39Q30 -31 25 -5Q12 -25 0 -25Q-12 -20 -23 -19" fill="#402a32"/>
+            <path d="M-31 -29Q0 -65 31 -29L26 -18H-26Z" fill="#b94e72" stroke="url(#royalGold)" strokeWidth="2"/>
+            <path d="M-28 -16Q-52 18 -55 84L-37 135H-24Q-35 69 -20 22M28 -16Q52 18 55 84L37 135H24Q35 69 20 22" fill="#b94e72" opacity=".72" stroke="#c58b75" strokeWidth="2"/>
+            <circle cx="0" cy="-2" r="3" fill="#8e3154"/>
+            <path d="M-8 0Q0 5 8 0" fill="none" stroke="#8e5368" strokeWidth="1.5"/>
+            <path d="M-15 26L0 45L15 26" fill="none" stroke="#f4dcae" strokeWidth="3"/>
+            <circle cx="0" cy="51" r="4" fill="#f6dfaa"/>
+          </g>
+          {/* Shared floral garland */}
+          <path d="M-45 42Q0 95 45 42" fill="none" stroke="#b94e72" strokeWidth="3"/>
+          {Array.from({length:9},(_,i)=><circle key={i} cx={-40+i*10} cy={55+Math.sin(i/8*Math.PI)*28} r="4.5" fill={i%2?"#fff0e6":"#d9a58f"} stroke="#c58b75" strokeWidth="1"/>)}
+        </g>
+        {/* Small floral medallions at the lower edges */}
+        <g fill="none" stroke="url(#royalGold)" strokeWidth="2" opacity=".75">
+          <circle cx="95" cy="650" r="25"/><circle cx="95" cy="650" r="15"/>
+          <circle cx="1105" cy="650" r="25"/><circle cx="1105" cy="650" r="15"/>
+          <path d="M95 615V685M60 650H130M1105 615V685M1070 650H1140"/>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function Countdown() {
   const time = useCountdown();
   const units = [
@@ -292,6 +398,7 @@ export default function Home() {
 
       <section className="hero hero-mughal" id="home">
         <MandapArtwork />
+        <RoyalWeddingFigures />
         <div className="hero-ornament ornament-left">✿</div>
         <div className="hero-ornament ornament-right">✿</div>
         <div className="hero-frame-corner frame-top-left" />
