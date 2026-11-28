@@ -120,3 +120,101 @@ h2 em{font-weight:400;color:var(--gold)}
 .floral-swatch{background:conic-gradient(#e98b78 0 18%,#f3d45c 18% 35%,#79a86b 35% 52%,#c5b5df 52% 69%,#e8b9be 69% 84%,#f2b99e 84% 100%)}
 @media(max-width:900px){.event-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.event-list{grid-template-columns:1fr}.event-card{padding:24px}.event-day{padding:0 2px}.event-day-heading{gap:10px}.event-day-heading h3{font-size:22px}}
+
+
+/* MankiVish — Rani Pink & Rose Gold royal wedding theme */
+:root{
+  --ivory:#fff5f0;
+  --paper:#fffaf7;
+  --gold:#c58b75;
+  --gold-light:#ebc9c5;
+  --ink:#482c37;
+  --muted:#8a6e75;
+  --line:#ead6d4;
+  --rani:#8e3154;
+  --rose:#b94e72;
+  --blush:#ebc9c5;
+}
+body{background:var(--ivory);color:var(--ink)}
+.site-header{background:rgba(255,250,247,.94);border-bottom-color:rgba(197,139,117,.25)}
+.brand-mark,.eyebrow,.hero .eyebrow,.hero-divider,.discover-link,.hero-bottom-note span,
+.heading-flourish,.story-date,.event-time,.event-day-ornament,.venue-detail,
+.venue-note,.footer-flourish{color:var(--rani)}
+.brand-mark span,.ampersand,h2 em,.signature,.venue-map-heading h3 em{color:var(--gold)}
+.main-nav{color:#765765}
+.main-nav a:hover{color:var(--rani)}
+.nav-rsvp{border-color:var(--gold-light);color:var(--rani)}
+.music-control{border-color:var(--line);color:var(--rani)}
+.music-notice{background:var(--paper);color:var(--muted)}
+.hero{
+ background:
+   radial-gradient(ellipse at 50% 46%,rgba(255,255,255,.96) 0%,rgba(255,245,240,.97) 58%,#f4e4e4 100%);
+}
+.hero:before{border-color:rgba(142,49,84,.24);border-radius:2px}
+.hero:after{border-color:rgba(197,139,117,.24)}
+.hero-ornament{color:rgba(142,49,84,.12)}
+.hero h1{color:var(--rani)}
+.hero-kicker,.hero-subtitle{color:#866a73}
+.hero .eyebrow span,.hero-divider span{background:var(--gold-light)}
+.hero-date{color:#765765}
+.hero-date i{background:var(--rose)}
+.hero-location{color:#9a7f83}
+.countdown-section{background:var(--paper)}
+h2{color:#593744}
+.countdown-value{color:var(--rani)}
+.countdown-label{color:#a17e84}
+.story-section{background:#f7eae8}
+.story-card{background:var(--paper);box-shadow:0 22px 65px rgba(103,48,67,.08);border:1px solid #f0dcda}
+.story-monogram{background:linear-gradient(145deg,#f0d9d9,#dfbfc2);color:#9a536b}
+.story-copy h3,.events-placeholder h3{color:#593744}
+.story-copy>p:not(.story-date){color:#876f75}
+.celebrations-section{background:var(--paper)}
+.events-placeholder{border-color:var(--line);background:#fff7f4;color:var(--rani)}
+.event-day-heading h3{color:#593744}
+.event-card{background:#fffaf7;border-color:var(--line)}
+.event-card:before{background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.event-dress-label{color:var(--rani)}
+.event-dress-description{color:var(--muted)}
+.venue-section{background:var(--ivory)}
+.venue-copy>p:not(.eyebrow){color:var(--muted)}
+.venue-map-link,.submit-rsvp{background:var(--rani)}
+.venue-map-link:hover,.submit-rsvp:hover{background:#702640}
+.venue-art{border-color:var(--gold-light);background:#f7e8e5}
+.venue-art-inner{border-color:#d9a9a6;color:var(--gold)}
+.venue-art-inner span{color:var(--rani)}
+.venue-map-heading h3{color:#593744}
+.venue-map-heading>a{color:var(--rani);border-bottom-color:var(--gold-light)}
+.venue-map-frame{border-color:var(--gold-light);background:#f7e8e5}
+.rsvp-section{background:#f7eae8}
+.rsvp-form label{color:#805967}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{border-color:#e7cece;background:#fffaf7;color:var(--ink)}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{border-color:var(--rose)}
+.rsvp-status{color:var(--rani)}
+.site-footer{background:#552b3c;color:#f8e9e6}
+.footer-flourish{color:#e3b8ae}
+.site-footer>p:first-of-type{color:#e7c8c2}
+.site-footer h2{color:#fff5f0}
+.site-footer h2 span{color:#d6a18f}
+.footer-date{color:#e4b9ad}
+.footer-credit{color:#d3aeb0}
+.petal{background:linear-gradient(135deg,#f0c9cf,#c96f8b);box-shadow:0 1px 4px rgba(142,49,84,.08)}
+/* Delicate Mughal-inspired floral geometry: fine, low-contrast ornamental outlines */
+.hero-content:before,.hero-content:after{
+ content:"✿";position:absolute;top:50%;transform:translateY(-50%);
+ color:rgba(197,139,117,.22);font-family:serif;font-size:clamp(42px,7vw,76px);
+ pointer-events:none
+}
+.hero-content:before{left:clamp(-90px,-8vw,-28px)}
+.hero-content:after{right:clamp(-90px,-8vw,-28px)}
+.story-section .section-heading:after,.celebrations-section .section-heading:after{
+ content:"❧  ✿  ❧";display:block;margin:15px auto 0;color:#c58b75;
+ font-family:serif;font-size:22px;letter-spacing:8px;opacity:.8
+}
+.event-day-heading .event-day-ornament{font-size:18px;color:#c58b75}
+.event-card{box-shadow:0 8px 26px rgba(103,48,67,.035)}
+.event-card h4{color:var(--rani)}
+.venue-art-inner svg{color:var(--rose)}
+@media(max-width:680px){
+ .hero-content:before,.hero-content:after{font-size:36px;top:7%}
+ .hero-content:before{left:0}.hero-content:after{right:0}
+}
