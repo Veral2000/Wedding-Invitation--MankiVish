@@ -462,7 +462,7 @@ h2{color:#4d3027}
 .hero-watercolor .mandap-glow,.hero-watercolor .mandap-floor{display:none}
 .hero-watercolor .mandap-image{
   position:absolute;inset:0;
-  background-image:url('/images/hero/mankivish-watercolor-mandap.webp');
+  background-image:url('/images/hero/mankivish-wedding-landing.webp');
   background-repeat:no-repeat;background-position:center center;
   background-size:cover;
   transform:scale(1.002);
@@ -845,5 +845,15 @@ h2{color:#4d3027}
     font-size: 8px !important;
     padding-right: 13px !important;
     padding-left: 13px !important;
+  }
+}
+
+/* Use the dedicated portrait artwork on phones; desktop keeps the landscape artwork. */
+@media (max-width: 680px) {
+  .hero-watercolor .mandap-image {
+    background-image: url('/images/hero/mankivish-wedding-landing-mobile.webp') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
   }
 }
