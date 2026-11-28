@@ -673,3 +673,177 @@ h2{color:#4d3027}
   .petal,.glow-particle{animation:none!important}
   .petal-layer{display:none}
 }
+
+
+/* Mobile hero correction: artwork and invitation copy must share one hero canvas */
+@media (max-width: 680px) {
+  .hero-watercolor {
+    position: relative !important;
+    display: block !important;
+    width: 100%;
+    height: max(900px, calc(100svh - 70px)) !important;
+    min-height: 900px !important;
+    max-height: 1120px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    background: #f7ecd8 !important;
+  }
+
+  .hero-watercolor .watercolor-mandap {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    z-index: 0 !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+  }
+
+  .hero-watercolor .mandap-image {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-size: auto 100% !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    transform: none !important;
+  }
+
+  .hero-watercolor .watercolor-vignette {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 248, 233, 0.02) 0%,
+      transparent 48%,
+      rgba(255, 247, 231, 0.08) 66%,
+      rgba(255, 247, 231, 0.28) 100%
+    ) !important;
+    pointer-events: none;
+  }
+
+  .hero-watercolor .watercolor-copy {
+    display: flex !important;
+    position: absolute !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: clamp(30px, 5.5%, 62px) !important;
+    left: 0 !important;
+    z-index: 12 !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+    padding: 0 14px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #4b1b17 !important;
+    text-align: center !important;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 248, 235, 0.88) 0%,
+      rgba(255, 248, 235, 0.72) 58%,
+      rgba(255, 248, 235, 0) 82%
+    ) !important;
+    text-shadow: 0 1px 0 rgba(255, 248, 235, 0.7) !important;
+    transform: none !important;
+  }
+
+  .hero-watercolor .watercolor-copy > * {
+    position: relative;
+    z-index: 1;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .hero-watercolor .watercolor-overline {
+    margin: 0 0 7px !important;
+    font-size: 8px !important;
+    letter-spacing: 1.7px !important;
+    line-height: 1.5 !important;
+  }
+
+  .hero-watercolor .watercolor-names {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    font-size: clamp(38px, 9.6vw, 56px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  .hero-watercolor .watercolor-names span {
+    display: inline !important;
+    font-size: 0.58em !important;
+    padding: 0 0.04em !important;
+  }
+
+  .hero-watercolor .watercolor-divider {
+    display: flex !important;
+    margin: 5px 0 8px !important;
+    gap: 10px !important;
+  }
+
+  .hero-watercolor .watercolor-divider svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hero-watercolor .watercolor-divider span {
+    width: 48px !important;
+  }
+
+  .hero-watercolor .watercolor-date {
+    margin: 0 !important;
+    font-size: 15px !important;
+    letter-spacing: 2.7px !important;
+    line-height: 1.5 !important;
+  }
+
+  .hero-watercolor .watercolor-location {
+    margin: 5px 0 12px !important;
+    font-size: 8px !important;
+    letter-spacing: 1.15px !important;
+    line-height: 1.5 !important;
+  }
+
+  .hero-watercolor .watercolor-location i {
+    padding: 0 5px !important;
+  }
+
+  .hero-watercolor .watercolor-cta {
+    min-height: 46px !important;
+    padding: 11px 17px !important;
+    gap: 9px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.75px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-watercolor .watercolor-copy {
+    padding-right: 9px !important;
+    padding-left: 9px !important;
+  }
+  .hero-watercolor .watercolor-names {
+    font-size: 36px !important;
+  }
+  .hero-watercolor .watercolor-date {
+    font-size: 14px !important;
+    letter-spacing: 2.2px !important;
+  }
+  .hero-watercolor .watercolor-cta {
+    font-size: 8px !important;
+    padding-right: 13px !important;
+    padding-left: 13px !important;
+  }
+}
