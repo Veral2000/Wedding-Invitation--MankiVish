@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { ArrowDown, CalendarDays, Flower2, Heart, MapPin, Music2, Pause, Play } from "lucide-react";
 
 const WEDDING_DATE = new Date("2027-02-28T00:00:00+05:30");
@@ -142,6 +143,7 @@ const celebrationDays = [
       {
         time: "1:30 PM Onwards",
         title: "Engagement Ceremony & Lunch",
+        image: "/images/hero/Golden%20Rings%20and%20Cream%20Florals.png",
         dressCode: "Festive Pastels",
         description: "Powder blue, blush pink, mauve, lavender, or peach",
         colors: [
@@ -152,6 +154,7 @@ const celebrationDays = [
       {
         time: "5:30 PM Onwards",
         title: "Mehendi Ceremony & Evening Snacks",
+        image: "/images/hero/Elegant%20Golden%20Mehndi%20Paisley%20Corner.png",
         dressCode: "Vibrant & Breezy",
         description: "Fresh greens, coral, or florals",
         colors: [["Fresh green", "#79A86B"], ["Coral", "#E98B78"], ["Floral", "floral"]],
@@ -159,6 +162,7 @@ const celebrationDays = [
       {
         time: "7:30 PM Onwards",
         title: "Sangeet Night & Dinner",
+        image: "/images/hero/Golden%20Disco%20Ball%20Cocktail%20Celebration.png",
         dressCode: "Glam & Festive",
         description: "Emerald green, wine, rose gold, champagne, or lavender",
         colors: [
@@ -174,6 +178,7 @@ const celebrationDays = [
       {
         time: "11:00 AM Onwards",
         title: "Haldi & Lunch",
+        image: "/images/hero/Golden%20Turmeric%20Bowl%20with%20Marigolds.png",
         dressCode: "Sunshine & Florals",
         description: "Yellow, marigold, peach, or floral prints",
         colors: [["Yellow", "#F3D45C"], ["Marigold", "#E9A52D"], ["Peach", "#F2B99E"], ["Floral", "floral"]],
@@ -181,6 +186,7 @@ const celebrationDays = [
       {
         time: "7:30 PM Onwards",
         title: "Wedding Ceremonies & Gala Dinner",
+        image: "/images/hero/Elegant%20Golden%20Floral%20Wedding%20Mandap.png",
         dressCode: "Festive Traditional",
         description: "Emerald green, royal blue, navy, mauve, or pastel pink",
         colors: [
@@ -311,16 +317,26 @@ export default function Home() {
               <div className="event-list">
                 {day.events.map((event) => (
                   <article className="event-card" key={event.title}>
-                    <div className="event-time">{event.time}</div>
-                    <h4>{event.title}</h4>
-                    <div className="event-dress-label">Dress Code · {event.dressCode}</div>
-                    <p className="event-dress-description">{event.description}</p>
-                    <div className="dress-swatches" aria-label={`Dress code colours: ${event.description}`}>
-                      {event.colors.map(([name, color]) => (
-                        <span className={color === "floral" ? "dress-swatch floral-swatch" : "dress-swatch"}
-                          key={name} title={name} aria-label={name}
-                          style={color === "floral" ? undefined : { backgroundColor: color }} />
-                      ))}
+                    <Image
+                      src={event.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 30vw"
+                      className="event-card-image"
+                    />
+                    <div className="event-card-shade" aria-hidden="true" />
+                    <div className="event-card-content">
+                      <div className="event-time">{event.time}</div>
+                      <h4>{event.title}</h4>
+                      <div className="event-dress-label">Dress Code · {event.dressCode}</div>
+                      <p className="event-dress-description">{event.description}</p>
+                      <div className="dress-swatches" aria-label={`Dress code colours: ${event.description}`}>
+                        {event.colors.map(([name, color]) => (
+                          <span className={color === "floral" ? "dress-swatch floral-swatch" : "dress-swatch"}
+                            key={name} title={name} aria-label={name}
+                            style={color === "floral" ? undefined : { backgroundColor: color }} />
+                        ))}
+                      </div>
                     </div>
                   </article>
                 ))}
