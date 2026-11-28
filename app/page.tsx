@@ -28,18 +28,74 @@ function useCountdown() {
 function PetalShower() {
   return (
     <div className="petal-layer" aria-hidden="true">
-      {Array.from({ length: 22 }, (_, index) => (
+      {Array.from({ length: 28 }, (_, index) => (
         <span
           className="petal"
           key={index}
           style={{
             left: `${(index * 37 + 7) % 100}%`,
-            animationDelay: `${(index % 11) * -1.7}s`,
-            animationDuration: `${13 + (index % 7) * 1.8}s`,
+            animationDelay: `${(index % 14) * -1.35}s`,
+            animationDuration: `${12 + (index % 8) * 1.7}s`,
             transform: `rotate(${index * 31}deg)`,
           }}
         />
       ))}
+      {Array.from({ length: 24 }, (_, index) => (
+        <span
+          className="glow-particle"
+          key={`glow-${index}`}
+          style={{
+            left: `${(index * 43 + 11) % 100}%`,
+            top: `${(index * 29 + 8) % 100}%`,
+            animationDelay: `${(index % 9) * -0.8}s`,
+            animationDuration: `${3.5 + (index % 5) * 0.8}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function MandapArtwork() {
+  return (
+    <div className="mandap-artwork" aria-hidden="true">
+      <div className="mandap-glow" />
+      <svg className="mandap-illustration" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" role="presentation">
+        <defs>
+          <linearGradient id="mandapGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#d9a58f" />
+            <stop offset=".48" stopColor="#a94c6c" />
+            <stop offset="1" stopColor="#e7c4a8" />
+          </linearGradient>
+          <linearGradient id="mandapSilk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#f7dfe0" stopOpacity=".72" />
+            <stop offset="1" stopColor="#dca9b4" stopOpacity=".22" />
+          </linearGradient>
+        </defs>
+        <path d="M170 720V340Q170 92 600 55Q1030 92 1030 340V720" fill="none" stroke="url(#mandapGold)" strokeWidth="8"/>
+        <path d="M205 720V350Q205 130 600 94Q995 130 995 350V720" fill="url(#mandapSilk)" stroke="#c58b75" strokeWidth="2.5"/>
+        <path d="M260 720V370Q260 180 600 145Q940 180 940 370V720" fill="none" stroke="#c58b75" strokeWidth="3"/>
+        <path d="M260 370Q600 290 940 370" fill="none" stroke="#c58b75" strokeWidth="2" strokeDasharray="5 9"/>
+        <path d="M170 340Q210 300 250 340T330 340T410 340T490 340T570 340T650 340T730 340T810 340T890 340T970 340T1030 340" fill="none" stroke="#b94e72" strokeWidth="5"/>
+        <path d="M170 365Q205 410 240 365T310 365T380 365T450 365T520 365T590 365T660 365T730 365T800 365T870 365T940 365T1030 365" fill="none" stroke="#d5a18f" strokeWidth="3"/>
+        <g fill="none" stroke="url(#mandapGold)" strokeWidth="5">
+          <path d="M250 720V400Q250 375 275 375Q300 375 300 400V720"/>
+          <path d="M900 720V400Q900 375 925 375Q950 375 950 400V720"/>
+          <path d="M225 430H325M875 430H975M225 690H325M875 690H975"/>
+          <path d="M250 470Q275 440 300 470M250 510Q275 480 300 510M900 470Q925 440 950 470M900 510Q925 480 950 510"/>
+        </g>
+        <g fill="#b94e72" opacity=".78">
+          {Array.from({length: 13},(_,i)=><circle key={i} cx={300+i*50} cy={350+Math.sin(i/12*Math.PI)*-28} r="7"/>)}
+          {Array.from({length: 9},(_,i)=><circle key={`l${i}`} cx={205+i*8} cy={390+i*28} r="5"/>)}
+          {Array.from({length: 9},(_,i)=><circle key={`r${i}`} cx={995-i*8} cy={390+i*28} r="5"/>)}
+        </g>
+        <g fill="#d9a58f" stroke="#fff4ed" strokeWidth="2">
+          {[[210,330],[250,350],[290,330],[910,330],[950,350],[990,330],[350,310],[850,310],[600,270]].map(([cx,cy],i)=><g key={i}><circle cx={cx} cy={cy} r="13"/><circle cx={cx-9} cy={cy} r="8"/><circle cx={cx+9} cy={cy} r="8"/><circle cx={cx} cy={cy-9} r="8"/><circle cx={cx} cy={cy+9} r="8"/></g>)}
+        </g>
+        <path d="M420 720V550Q420 475 600 430Q780 475 780 550V720" fill="none" stroke="#c58b75" strokeWidth="3" opacity=".7"/>
+        <path d="M455 720V565Q455 505 600 470Q745 505 745 565V720" fill="none" stroke="#d9a58f" strokeWidth="2" opacity=".65"/>
+      </svg>
+      <div className="mandap-floor" />
     </div>
   );
 }
@@ -234,20 +290,27 @@ export default function Home() {
         <MusicControl />
       </header>
 
-      <section className="hero" id="home">
-        <div className="hero-ornament ornament-left">✳</div>
-        <div className="hero-ornament ornament-right">✳</div>
+      <section className="hero hero-mughal" id="home">
+        <MandapArtwork />
+        <div className="hero-ornament ornament-left">✿</div>
+        <div className="hero-ornament ornament-right">✿</div>
+        <div className="hero-frame-corner frame-top-left" />
+        <div className="hero-frame-corner frame-top-right" />
+        <div className="hero-frame-corner frame-bottom-left" />
+        <div className="hero-frame-corner frame-bottom-right" />
         <div className="hero-content">
-          <p className="eyebrow"><span /> A celebration of love & togetherness <span /></p>
-          <p className="hero-kicker">Together with our families</p>
-          <h1><span className="name-first">Mansi</span><span className="ampersand">&</span><span className="name-second">Veral</span></h1>
-          <p className="hero-subtitle">invite you to celebrate the beginning<br className="desktop-break" /> of their forever</p>
-          <div className="hero-divider"><span /><Flower2 size={19} /><span /></div>
-          <p className="hero-date">SUNDAY <i /> 28 FEBRUARY 2027</p>
-          <p className="hero-location">India <span>·</span> Save the date</p>
-          <a className="discover-link" href="#countdown"><span>Discover our celebration</span><ArrowDown size={16} /></a>
+          <p className="eyebrow hero-reveal reveal-one"><span /> A royal celebration of love <span /></p>
+          <p className="hero-kicker hero-reveal reveal-two">Together with our families</p>
+          <h1 className="hero-reveal reveal-three"><span className="name-first">Mansi</span><span className="ampersand">&</span><span className="name-second">Veral</span></h1>
+          <p className="hero-subtitle hero-reveal reveal-four">invite you to celebrate the beginning<br className="desktop-break" /> of their forever</p>
+          <div className="hero-divider hero-reveal reveal-four"><span /><Flower2 size={21} /><span /></div>
+          <p className="hero-date hero-reveal reveal-five">SUNDAY <i /> 28 FEBRUARY 2027</p>
+          <p className="hero-location hero-reveal reveal-five">THE KRATI RESORTS <span>·</span> BAREILLY</p>
+          <a className="discover-link hero-reveal reveal-six" href="#countdown"><span>Explore our celebration</span><ArrowDown size={16} /></a>
         </div>
         <div className="hero-bottom-note">TWO SOULS <span>·</span> ONE FOREVER</div>
+        <div className="hero-side-note side-note-left">M&nbsp; ✦ &nbsp;V</div>
+        <div className="hero-side-note side-note-right">28 · 02 · 2027</div>
       </section>
 
       <section className="countdown-section section-pad" id="countdown">
