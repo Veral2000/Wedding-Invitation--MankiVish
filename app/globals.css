@@ -1059,3 +1059,75 @@ h2{color:#4d3027}
     letter-spacing:-1px;
   }
 }
+
+
+/* Ceremony cards: individual uploaded artwork as a soft, readable background. */
+.event-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:0;
+  background:#fcf6eb;
+}
+.event-card-image {
+  position:absolute !important;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.62;
+  transition:transform .55s ease, opacity .3s ease;
+}
+.event-card-shade {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(
+    145deg,
+    rgba(252,246,235,.74) 0%,
+    rgba(252,246,235,.82) 48%,
+    rgba(252,246,235,.91) 100%
+  );
+}
+.event-card-content {
+  position:relative;
+  z-index:2;
+  min-height:100%;
+  padding:27px 23px 25px;
+}
+.event-card:before {
+  z-index:3;
+}
+.event-card:hover .event-card-image {
+  transform:scale(1.045);
+  opacity:.72;
+}
+.event-card h4,
+.event-card .event-time,
+.event-card .event-dress-label,
+.event-card .event-dress-description,
+.event-card .dress-swatches {
+  position:relative;
+}
+@media(max-width:900px) {
+  .event-card-content { padding:25px 21px 23px; }
+}
+@media(max-width:600px) {
+  .event-card-content { padding:23px 20px 22px; }
+  .event-card-image { opacity:.58; }
+  .event-card-shade {
+    background:linear-gradient(
+      145deg,
+      rgba(252,246,235,.76) 0%,
+      rgba(252,246,235,.84) 55%,
+      rgba(252,246,235,.92) 100%
+    );
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .event-card-image { transition:none; }
+  .event-card:hover .event-card-image { transform:none; }
+}
