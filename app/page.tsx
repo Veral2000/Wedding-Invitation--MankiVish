@@ -58,48 +58,102 @@ function PetalShower() {
 
 function MandapArtwork() {
   return (
-    <div className="mandap-artwork" aria-hidden="true">
+    <div className="mandap-artwork traditional-mandap" aria-hidden="true">
       <div className="mandap-glow" />
-      <svg className="mandap-illustration" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" role="presentation">
+      <svg className="mandap-illustration" viewBox="0 0 1200 850" preserveAspectRatio="xMidYMid meet" role="presentation">
         <defs>
-          <linearGradient id="mandapGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#d9a58f" />
-            <stop offset=".48" stopColor="#a94c6c" />
-            <stop offset="1" stopColor="#e7c4a8" />
+          <linearGradient id="redWood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#9f3e35" />
+            <stop offset=".48" stopColor="#70231f" />
+            <stop offset="1" stopColor="#b65a46" />
           </linearGradient>
-          <linearGradient id="mandapSilk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f7dfe0" stopOpacity=".72" />
-            <stop offset="1" stopColor="#dca9b4" stopOpacity=".22" />
+          <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f4d9a0" />
+            <stop offset=".5" stopColor="#b77b3d" />
+            <stop offset="1" stopColor="#f1d49a" />
           </linearGradient>
+          <linearGradient id="ivoryDrape" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#f8e8c9" stopOpacity=".95" />
+            <stop offset=".5" stopColor="#fff5df" stopOpacity=".68" />
+            <stop offset="1" stopColor="#e8c99f" stopOpacity=".92" />
+          </linearGradient>
+          <g id="redBloom">
+            <circle r="7" fill="#8e2828"/><circle cx="-7" r="5" fill="#b4473d"/><circle cx="7" r="5" fill="#b4473d"/>
+            <circle cy="-7" r="5" fill="#b4473d"/><circle cy="7" r="5" fill="#b4473d"/><circle r="2.5" fill="#e7bd71"/>
+          </g>
+          <g id="leaf">
+            <path d="M0 0Q-15 -18 -3 -34Q10 -21 0 0" fill="#344f36"/>
+            <path d="M0 0Q14 -15 12 -29Q-1 -21 0 0" fill="#526c46"/>
+          </g>
         </defs>
-        <path d="M170 720V340Q170 92 600 55Q1030 92 1030 340V720" fill="none" stroke="url(#mandapGold)" strokeWidth="8"/>
-        <path d="M205 720V350Q205 130 600 94Q995 130 995 350V720" fill="url(#mandapSilk)" stroke="#c58b75" strokeWidth="2.5"/>
-        <path d="M260 720V370Q260 180 600 145Q940 180 940 370V720" fill="none" stroke="#c58b75" strokeWidth="3"/>
-        <path d="M260 370Q600 290 940 370" fill="none" stroke="#c58b75" strokeWidth="2" strokeDasharray="5 9"/>
-        <path d="M170 340Q210 300 250 340T330 340T410 340T490 340T570 340T650 340T730 340T810 340T890 340T970 340T1030 340" fill="none" stroke="#b94e72" strokeWidth="5"/>
-        <path d="M170 365Q205 410 240 365T310 365T380 365T450 365T520 365T590 365T660 365T730 365T800 365T870 365T940 365T1030 365" fill="none" stroke="#d5a18f" strokeWidth="3"/>
-        <g fill="none" stroke="url(#mandapGold)" strokeWidth="5">
-          <path d="M250 720V400Q250 375 275 375Q300 375 300 400V720"/>
-          <path d="M900 720V400Q900 375 925 375Q950 375 950 400V720"/>
-          <path d="M225 430H325M875 430H975M225 690H325M875 690H975"/>
-          <path d="M250 470Q275 440 300 470M250 510Q275 480 300 510M900 470Q925 440 950 470M900 510Q925 480 950 510"/>
+
+        {/* Cascading green foliage and crimson flower strings */}
+        <path d="M105 35Q150 130 120 255M190 20Q220 125 205 225M300 18Q320 120 292 205M900 18Q880 120 908 205M1010 20Q980 125 995 225M1095 35Q1050 130 1080 255" fill="none" stroke="#526c46" strokeWidth="3"/>
+        {Array.from({length:24},(_,i)=><use key={i} href="#leaf" transform={`translate(${110+i*42} ${50+(i%4)*8}) rotate(${(i%2?1:-1)*12}) scale(.72)`}/> )}
+        {Array.from({length:18},(_,i)=><use key={`leaf2-${i}`} href="#leaf" transform={`translate(${135+i*54} ${125+(i%3)*14}) rotate(${(i%2?1:-1)*18}) scale(.62)`}/> )}
+        {[[120,190],[160,225],[270,175],[340,130],[860,130],[930,175],[1040,225],[1080,190],[410,95],[790,95]].map(([x,y],i)=><use key={i} href="#redBloom" transform={`translate(${x} ${y}) scale(1.35)`}/> )}
+
+        {/* Antique brass hanging temple lamps */}
+        {[255,390,810,945].map((x,i)=><g key={i} transform={`translate(${x} ${115+(i%2)*55})`} stroke="url(#goldMetal)" strokeWidth="3" fill="none">
+          <path d="M0 -65V-5M-8 -5Q0 7 8 -5L14 20Q0 42 -14 20Z" fill="#b47a43" fillOpacity=".24"/>
+          <path d="M-17 20H17L11 32H-11Z" fill="#b47a43" fillOpacity=".28"/>
+          <circle cy="43" r="3" fill="#e9c783" stroke="none"/>
+        </g>)}
+
+        {/* Domed red carved mandap */}
+        <path d="M285 380Q300 180 600 145Q900 180 915 380L875 405H325Z" fill="url(#redWood)" stroke="#6d241f" strokeWidth="7"/>
+        <path d="M325 350Q360 205 600 180Q840 205 875 350" fill="none" stroke="url(#goldMetal)" strokeWidth="7"/>
+        <path d="M390 285Q600 210 810 285" fill="none" stroke="#d49b62" strokeWidth="3"/>
+        <path d="M600 145V110M580 150Q600 80 620 150" fill="none" stroke="url(#goldMetal)" strokeWidth="7"/>
+        <path d="M300 370Q360 335 420 365T540 365T660 365T780 365T900 370" fill="none" stroke="#e7c58b" strokeWidth="8"/>
+        <path d="M300 386Q360 350 420 382T540 382T660 382T780 382T900 386" fill="none" stroke="#fff0d4" strokeWidth="4"/>
+        {Array.from({length:25},(_,i)=><use key={`canopy-${i}`} href="#redBloom" transform={`translate(${310+i*24} ${370+Math.sin(i/24*Math.PI)*-13}) scale(.85)`}/> )}
+
+        {/* Carved pillars, cream curtains and floral side arrangements */}
+        <g>
+          {[330,835].map((x,i)=><g key={i}>
+            <rect x={x} y="370" width="42" height="370" rx="5" fill="url(#redWood)" stroke="#6b2822" strokeWidth="5"/>
+            <path d={`M${x-13} 390H${x+55}M${x-13} 430H${x+55}M${x-13} 690H${x+55}`} stroke="url(#goldMetal)" strokeWidth="7"/>
+            <path d={`M${x+8} 450V665M${x+31} 450V665`} stroke="#d89e65" strokeWidth="2" opacity=".8"/>
+            <path d={`M${x+3} 385Q${x+21} 415 ${x+39} 385`} fill="none" stroke="#f0d09a" strokeWidth="3"/>
+          </g>)}
+          <path d="M380 390Q420 485 435 650Q405 610 390 560Q380 470 380 390Z" fill="url(#ivoryDrape)" stroke="#d8b77e" strokeWidth="3"/>
+          <path d="M820 390Q780 485 765 650Q795 610 810 560Q820 470 820 390Z" fill="url(#ivoryDrape)" stroke="#d8b77e" strokeWidth="3"/>
+          <path d="M395 390Q420 500 430 635M805 390Q780 500 770 635" fill="none" stroke="#fff7e7" strokeWidth="5"/>
         </g>
-        <g fill="#b94e72" opacity=".78">
-          {Array.from({length: 13},(_,i)=><circle key={i} cx={300+i*50} cy={350+Math.sin(i/12*Math.PI)*-28} r="7"/>)}
-          {Array.from({length: 9},(_,i)=><circle key={`l${i}`} cx={205+i*8} cy={390+i*28} r="5"/>)}
-          {Array.from({length: 9},(_,i)=><circle key={`r${i}`} cx={995-i*8} cy={390+i*28} r="5"/>)}
+        <path d="M285 735H915L870 790H330Z" fill="url(#redWood)" stroke="#6b2822" strokeWidth="6"/>
+        <path d="M315 755H885M345 775H855" stroke="url(#goldMetal)" strokeWidth="5"/>
+        <g fill="#f0dfc5" opacity=".95">
+          {Array.from({length:12},(_,i)=><circle key={i} cx={300+i*55} cy={710+Math.sin(i/11*Math.PI)*-12} r="5"/>)}
         </g>
-        <g fill="#d9a58f" stroke="#fff4ed" strokeWidth="2">
-          {[[210,330],[250,350],[290,330],[910,330],[950,350],[990,330],[350,310],[850,310],[600,270]].map(([cx,cy],i)=><g key={i}><circle cx={cx} cy={cy} r="13"/><circle cx={cx-9} cy={cy} r="8"/><circle cx={cx+9} cy={cy} r="8"/><circle cx={cx} cy={cy-9} r="8"/><circle cx={cx} cy={cy+9} r="8"/></g>)}
+
+        {/* Small rear-view bride and groom beneath the mandap */}
+        <g className="wedding-couple" transform="translate(600 640)">
+          <ellipse cx="-30" cy="100" rx="27" ry="8" fill="#5a3027" opacity=".18"/>
+          <ellipse cx="30" cy="100" rx="27" ry="8" fill="#5a3027" opacity=".18"/>
+          <circle cx="-32" cy="-36" r="13" fill="#7b4939"/>
+          <path d="M-47 -43Q-34 -64 -18 -43L-20 -31H-46Z" fill="#272522"/>
+          <path d="M-53 -20Q-32 -30 -11 -20L-5 70H-59Z" fill="#f0dfc5" stroke="#c7a878" strokeWidth="2"/>
+          <path d="M-50 -10L-32 12L-14 -10M-32 12V65" fill="none" stroke="#c6a16b" strokeWidth="2"/>
+          <path d="M-48 68L-48 99M-17 68L-17 99" stroke="#f0dfc5" strokeWidth="8"/>
+          <circle cx="27" cy="-39" r="12" fill="#7b4939"/>
+          <path d="M14 -45Q28 -63 40 -44L39 -31H14Z" fill="#211d1b"/>
+          <path d="M5 -23Q28 -34 51 -22L68 78Q28 99 -8 78Z" fill="#9d302e" stroke="#d4a35e" strokeWidth="2"/>
+          <path d="M7 -8Q27 12 50 -8M28 -12V82" fill="none" stroke="#e8c17a" strokeWidth="2"/>
+          <path d="M6 10Q-5 48 2 83Q28 104 57 83Q65 48 50 10Q28 28 6 10Z" fill="#7f2427" opacity=".62"/>
+          <path d="M18 -51Q27 -65 39 -51" fill="none" stroke="#d9b36d" strokeWidth="4"/>
+          <circle cx="27" cy="-53" r="3" fill="#e8c17a"/>
+          <path d="M13 78L13 100M47 78L47 100" stroke="#9d302e" strokeWidth="8"/>
         </g>
-        <path d="M420 720V550Q420 475 600 430Q780 475 780 550V720" fill="none" stroke="#c58b75" strokeWidth="3" opacity=".7"/>
-        <path d="M455 720V565Q455 505 600 470Q745 505 745 565V720" fill="none" stroke="#d9a58f" strokeWidth="2" opacity=".65"/>
+        <g fill="none" stroke="#506744" strokeWidth="4">
+          <path d="M180 750Q215 650 265 690Q290 625 320 680M1020 750Q985 650 935 690Q910 625 880 680"/>
+        </g>
+        {[[205,700],[240,680],[270,705],[995,700],[960,680],[930,705]].map(([x,y],i)=><use key={i} href="#redBloom" transform={`translate(${x} ${y}) scale(1.5)`}/> )}
       </svg>
       <div className="mandap-floor" />
     </div>
   );
 }
-
 function RoyalWeddingFigures() {
   return (
     <div className="royal-figures" aria-hidden="true">
@@ -366,7 +420,6 @@ export default function Home() {
 
       <section className="hero hero-mughal" id="home">
         <MandapArtwork />
-        <RoyalWeddingFigures />
         <div className="hero-ornament ornament-left">✿</div>
         <div className="hero-ornament ornament-right">✿</div>
         <div className="hero-frame-corner frame-top-left" />
