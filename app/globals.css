@@ -326,3 +326,119 @@ h2{color:#593744}
  .royal-figures,.royal-peacock{animation:none!important;transform:none!important;filter:none!important}
  .royal-figures{opacity:.72}
 }
+
+
+/* MankiVish — parchment, crimson mandap and garden florals (reference-led palette) */
+:root{
+  --ivory:#f3eadb;
+  --paper:#fbf4e8;
+  --gold:#ad7c43;
+  --gold-light:#d9bd8b;
+  --ink:#392b24;
+  --muted:#76675a;
+  --line:#e1d1b7;
+  --rani:#792923;
+  --rose:#a63b32;
+  --blush:#ead8bd;
+}
+body{background:#f3eadb;color:#392b24}
+.site-header{background:rgba(251,244,232,.97);border-bottom-color:rgba(139,83,49,.22)}
+.brand-mark,.eyebrow,.hero .eyebrow,.hero-divider,.discover-link,.hero-bottom-note span,
+.heading-flourish,.story-date,.event-time,.event-day-ornament,.venue-detail,
+.venue-note,.footer-flourish{color:#8b332b}
+.brand-mark span,.ampersand,h2 em,.signature,.venue-map-heading h3 em{color:#ad7c43}
+.main-nav{color:#655348}
+.main-nav a:hover{color:#8b332b}
+.nav-rsvp{border-color:#d9bd8b;color:#792923}
+.music-control{border-color:#e1d1b7;color:#792923}
+.hero-mughal{
+ background:
+  radial-gradient(ellipse at 50% 45%,rgba(255,249,237,.97) 0%,rgba(243,234,219,.94) 57%,rgba(225,207,178,.92) 100%),
+  linear-gradient(135deg,#f8f0e2,#e9d9c0);
+}
+.hero-mughal:before{border-color:rgba(128,52,40,.24);box-shadow:inset 0 0 0 7px rgba(255,248,234,.22),inset 0 0 0 8px rgba(173,124,67,.13)}
+.hero-mughal:after{border-color:rgba(173,124,67,.27)}
+.mandap-artwork{z-index:0}
+.mandap-glow{
+ width:min(84vw,940px);height:min(84vw,940px);
+ background:radial-gradient(circle,rgba(255,248,232,.58) 0%,rgba(242,224,195,.28) 48%,transparent 72%);
+ filter:blur(4px)
+}
+.mandap-illustration{
+ width:min(1120px,100vw);height:100%;max-height:900px;bottom:-1%;
+ opacity:.9;filter:drop-shadow(0 14px 24px rgba(90,42,28,.12));
+ animation:mandap-drift 16s ease-in-out infinite
+}
+.mandap-floor{background:radial-gradient(ellipse at center,rgba(125,55,39,.16),transparent 70%)}
+.hero-mughal .hero-content{
+ max-width:790px;padding:32px 28px 24px;transform:translateY(-18px);
+ background:radial-gradient(ellipse at center,rgba(251,244,232,.91) 0%,rgba(251,244,232,.78) 48%,rgba(251,244,232,.18) 78%,transparent 88%);
+ text-shadow:0 1px 0 rgba(255,249,238,.65)
+}
+.hero-mughal .hero-content:before,.hero-mughal .hero-content:after{display:none}
+.hero-mughal h1{color:#792923;text-shadow:0 3px 0 rgba(251,244,232,.78),0 8px 22px rgba(87,38,29,.1)}
+.hero-mughal .name-first,.hero-mughal .name-second{font-size:clamp(72px,9vw,112px);letter-spacing:-3px}
+.hero-mughal .ampersand{color:#ad7c43}
+.hero-mughal .hero-kicker{color:#79594a}
+.hero-mughal .hero-subtitle{color:#665044}
+.hero-mughal .hero-date{color:#71352c}
+.hero-mughal .hero-location{color:#82664e}
+.hero-mughal .hero-divider{color:#9b4a36}
+.hero-mughal .hero-divider span{background:linear-gradient(90deg,transparent,#b8894d,transparent)}
+.hero-mughal .eyebrow{color:#8b332b}
+.hero-mughal .eyebrow span{background:#ad7c43}
+.hero-mughal .discover-link{color:#792923}
+.hero-mughal .discover-link svg{background:rgba(251,244,232,.9);border-color:rgba(173,124,67,.48)}
+.hero-frame-corner{border-color:#ad7c43}
+.hero-side-note{color:rgba(121,41,35,.55)}
+.hero-bottom-note{color:#815039}
+.hero-ornament{color:rgba(127,49,39,.1)}
+.countdown-section{background:#fbf4e8}
+h2{color:#4d3027}
+.countdown-value{color:#792923}
+.countdown-label{color:#8d7662}
+.story-section,.rsvp-section{background:#eee1cc}
+.story-card{background:#fbf4e8;border-color:#dfcdb0;box-shadow:0 22px 65px rgba(79,49,31,.08)}
+.story-monogram{background:linear-gradient(145deg,#ead8bd,#cfae8a);color:#792923}
+.story-copy h3,.events-placeholder h3{color:#542f27}
+.story-copy>p:not(.story-date){color:#76675a}
+.celebrations-section{background:#fbf4e8}
+.events-placeholder{border-color:#dfcdb0;background:#f5ead8;color:#792923}
+.event-day-heading h3{color:#542f27}
+.event-card{background:#fcf6eb;border-color:#e1d1b7;box-shadow:0 8px 26px rgba(79,49,31,.045)}
+.event-card h4{color:#792923}
+.event-dress-label{color:#7d392f}
+.event-dress-description{color:#76675a}
+.venue-section{background:#f3eadb}
+.venue-copy>p:not(.eyebrow){color:#76675a}
+.venue-map-link,.submit-rsvp{background:#792923}
+.venue-map-link:hover,.submit-rsvp:hover{background:#5f201d}
+.venue-art{border-color:#d9bd8b;background:#e9dcc7}
+.venue-art-inner{border-color:#c4a577;color:#ad7c43}
+.venue-art-inner span{color:#792923}
+.venue-map-heading h3{color:#4d3027}
+.venue-map-heading>a{color:#792923;border-bottom-color:#d9bd8b}
+.venue-map-frame{border-color:#d9bd8b;background:#e9dcc7}
+.rsvp-form label{color:#765347}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{border-color:#dfcdb0;background:#fcf6eb;color:#392b24}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{border-color:#a63b32}
+.rsvp-status{color:#792923}
+.site-footer{background:#542923;color:#f8edda}
+.footer-flourish{color:#d8b77d}
+.site-footer>p:first-of-type{color:#e1c99e}
+.site-footer h2{color:#fff4df}
+.site-footer h2 span{color:#d9b77a}
+.footer-date{color:#e0c18a}
+.footer-credit{color:#cdb79a}
+.petal{background:linear-gradient(135deg,#dca49a,#a83b32);box-shadow:0 1px 4px rgba(104,39,31,.12)}
+.glow-particle{background:#fff0c6;box-shadow:0 0 8px 2px rgba(194,145,75,.6),0 0 18px 4px rgba(157,76,49,.2)}
+@media(max-width:680px){
+ .mandap-illustration{width:145%;max-width:none;height:88%;bottom:-1%;opacity:.78}
+ .hero-mughal .hero-content{padding:28px 10px 20px;transform:translateY(-8px)}
+ .hero-mughal .name-first,.hero-mughal .name-second{font-size:clamp(64px,17vw,96px)}
+ .hero-mughal .hero-subtitle{font-size:17px}
+ .hero-mughal .hero-content:before,.hero-mughal .hero-content:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .mandap-artwork,.mandap-illustration,.mandap-glow{animation:none!important}
+}
