@@ -530,3 +530,41 @@ h2{color:#4d3027}
 @media(prefers-reduced-motion:reduce){
   .hero-watercolor .hero-reveal{animation:none!important}
 }
+
+/* Final hero composition fixes: keep the couple unobstructed and names on one line */
+.hero-watercolor .watercolor-copy{
+  bottom:2.5%;
+  width:min(1100px,96%);
+  max-width:1100px;
+  padding:0 18px;
+}
+.hero-watercolor .watercolor-names{
+  display:block !important;
+  width:100%;
+  white-space:nowrap;
+  font-size:clamp(58px,7.4vw,108px);
+  line-height:1.08;
+  letter-spacing:0;
+}
+.hero-watercolor .watercolor-names span{
+  display:inline;
+  vertical-align:baseline;
+  font-size:.62em;
+  padding:0 .08em;
+}
+.hero-watercolor .watercolor-overline{margin-bottom:4px}
+.hero-watercolor .watercolor-divider{margin:5px 0 9px}
+.hero-watercolor .watercolor-location{margin:5px 0 13px}
+@media(max-width:700px){
+  .hero-watercolor .watercolor-copy{bottom:3%;width:100%;padding:0 10px}
+  .hero-watercolor .watercolor-names{
+    font-size:clamp(39px,10.5vw,68px);
+    letter-spacing:-.5px;
+  }
+  .hero-watercolor .watercolor-names span{font-size:.58em}
+  .hero-watercolor .watercolor-date{font-size:15px;letter-spacing:3px}
+  .hero-watercolor .watercolor-location{font-size:8px;letter-spacing:1.4px;margin-bottom:11px}
+}
+@media(max-width:360px){
+  .hero-watercolor .watercolor-names{font-size:37px}
+}
