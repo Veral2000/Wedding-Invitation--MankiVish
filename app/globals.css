@@ -218,3 +218,73 @@ h2{color:#593744}
  .hero-content:before,.hero-content:after{font-size:36px;top:7%}
  .hero-content:before{left:0}.hero-content:after{right:0}
 }
+
+
+/* Mughal Floral Dream — grand mandap landing experience */
+.hero-mughal{
+  isolation:isolate;
+  min-height:min(900px,calc(100svh - 82px));
+  background:
+    radial-gradient(ellipse at 50% 47%,rgba(255,255,255,.98) 0%,rgba(255,247,244,.91) 35%,rgba(250,230,229,.68) 72%,rgba(237,204,204,.72) 100%),
+    linear-gradient(135deg,#fff8f4 0%,#f3dfe0 48%,#fff5ef 100%);
+}
+.hero-mughal:before{inset:18px;border:1px solid rgba(169,91,111,.35);box-shadow:inset 0 0 0 7px rgba(255,255,255,.2),inset 0 0 0 8px rgba(197,139,117,.16)}
+.hero-mughal:after{inset:27px;border:1px solid rgba(197,139,117,.3)}
+.mandap-artwork{position:absolute;inset:0;z-index:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;animation:mandap-arrive 1.8s cubic-bezier(.2,.7,.2,1) both}
+.mandap-glow{position:absolute;width:min(78vw,900px);height:min(78vw,900px);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.94) 0%,rgba(255,246,240,.72) 37%,rgba(226,174,178,.22) 68%,transparent 72%);filter:blur(5px);animation:glow-breathe 7s ease-in-out infinite}
+.mandap-illustration{position:absolute;width:min(1120px,112vw);height:100%;max-height:850px;bottom:-5%;opacity:.48;filter:drop-shadow(0 12px 22px rgba(142,49,84,.10));animation:mandap-drift 13s ease-in-out infinite}
+.mandap-floor{position:absolute;bottom:-4%;width:100%;height:18%;background:radial-gradient(ellipse at center,rgba(183,108,126,.2),transparent 68%);filter:blur(15px)}
+.hero-mughal .hero-content{max-width:850px;padding:38px 30px 28px;background:radial-gradient(ellipse at center,rgba(255,250,247,.88) 0%,rgba(255,250,247,.62) 53%,transparent 76%);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.hero-mughal .hero-content:before,.hero-mughal .hero-content:after{content:"✿";top:48%;font-size:clamp(45px,7vw,86px);color:rgba(185,78,114,.26);text-shadow:0 5px 20px rgba(185,78,114,.12)}
+.hero-mughal .hero-content:before{left:-4%}.hero-mughal .hero-content:after{right:-4%}
+.hero-mughal h1{color:#8e3154;text-shadow:0 5px 24px rgba(142,49,84,.09)}
+.hero-mughal .name-first,.hero-mughal .name-second{font-size:clamp(78px,11vw,132px);letter-spacing:-4px}
+.hero-mughal .ampersand{font-size:clamp(52px,6vw,75px);color:#c58b75}
+.hero-mughal .hero-kicker{color:#865b6b}
+.hero-mughal .hero-subtitle{color:#765563}
+.hero-mughal .hero-date{color:#71394f}
+.hero-mughal .hero-location{color:#8e5368}
+.hero-mughal .hero-divider{color:#b94e72}
+.hero-mughal .hero-divider span{background:linear-gradient(90deg,transparent,#c58b75,transparent)}
+.hero-mughal .eyebrow{color:#9d4565}
+.hero-mughal .eyebrow span{background:#c58b75}
+.hero-mughal .discover-link{color:#8e3154;margin-top:30px}
+.hero-mughal .discover-link svg{background:rgba(255,255,255,.7);border:1px solid rgba(197,139,117,.45);border-radius:50%;box-sizing:content-box;padding:10px}
+.hero-frame-corner{position:absolute;width:42px;height:42px;z-index:2;opacity:.75;border-color:#c58b75;border-style:solid}
+.frame-top-left{top:44px;left:44px;border-width:1px 0 0 1px}
+.frame-top-right{top:44px;right:44px;border-width:1px 1px 0 0}
+.frame-bottom-left{bottom:44px;left:44px;border-width:0 0 1px 1px}
+.frame-bottom-right{bottom:44px;right:44px;border-width:0 1px 1px 0}
+.hero-side-note{position:absolute;z-index:2;top:50%;writing-mode:vertical-rl;font-family:'Playfair Display',serif;font-size:9px;letter-spacing:4px;color:rgba(142,49,84,.54)}
+.side-note-left{left:clamp(42px,6vw,90px);transform:translateY(-50%) rotate(180deg)}
+.side-note-right{right:clamp(42px,6vw,90px);transform:translateY(-50%)}
+.hero-bottom-note{color:#965b70;letter-spacing:4px}
+.hero-reveal{opacity:0;animation:hero-rise .95s cubic-bezier(.18,.72,.22,1) forwards}
+.reveal-one{animation-delay:.25s}.reveal-two{animation-delay:.48s}.reveal-three{animation-delay:.72s}
+.reveal-four{animation-delay:1.02s}.reveal-five{animation-delay:1.28s}.reveal-six{animation-delay:1.55s}
+.glow-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff9d9;box-shadow:0 0 8px 2px rgba(218,170,121,.75),0 0 18px 4px rgba(201,117,145,.28);opacity:0;animation:particle-twinkle ease-in-out infinite}
+.petal-layer{z-index:5}
+.petal{filter:drop-shadow(0 2px 3px rgba(142,49,84,.12))}
+@keyframes hero-rise{0%{opacity:0;transform:translateY(24px) scale(.985);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes mandap-arrive{0%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes mandap-drift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.012)}}
+@keyframes glow-breathe{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes particle-twinkle{0%,100%{opacity:0;transform:scale(.5)}45%{opacity:.85;transform:scale(1.35)}70%{opacity:.25;transform:scale(.8)}}
+@media(max-width:680px){
+ .hero-mughal{min-height:calc(100svh - 70px);padding:64px 14px 88px}
+ .mandap-illustration{width:170%;max-width:none;height:85%;bottom:0;opacity:.32}
+ .mandap-glow{width:130vw;height:130vw}
+ .hero-mughal .hero-content{padding:38px 12px 25px}
+ .hero-mughal .name-first,.hero-mughal .name-second{font-size:clamp(72px,19vw,105px)}
+ .hero-mughal .hero-content:before,.hero-mughal .hero-content:after{font-size:32px;top:4%}
+ .hero-mughal .hero-content:before{left:2%}.hero-mughal .hero-content:after{right:2%}
+ .hero-side-note{display:none}
+ .hero-frame-corner{width:23px;height:23px}
+ .frame-top-left{top:23px;left:23px}.frame-top-right{top:23px;right:23px}
+ .frame-bottom-left{bottom:23px;left:23px}.frame-bottom-right{bottom:23px;right:23px}
+ .hero-mughal:before{inset:10px}.hero-mughal:after{inset:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mandap-artwork,.mandap-illustration,.mandap-glow,.hero-reveal,.glow-particle{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ .hero-reveal{opacity:1}
+}
