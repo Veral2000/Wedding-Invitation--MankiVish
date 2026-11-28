@@ -1131,3 +1131,49 @@ h2{color:#4d3027}
   .event-card-image { transition:none; }
   .event-card:hover .event-card-image { transform:none; }
 }
+
+
+/* Venue feature card background image: retain the existing ivory/gold frame. */
+.venue-art {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#f1e4d1;
+}
+.venue-art-image {
+  position:absolute !important;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.venue-art-overlay {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(
+    145deg,
+    rgba(255,248,236,.30) 0%,
+    rgba(255,248,236,.50) 52%,
+    rgba(255,248,236,.66) 100%
+  );
+}
+.venue-art-inner {
+  position:relative;
+  z-index:2;
+  background:rgba(255,248,236,.12);
+  text-shadow:0 1px 8px rgba(255,248,236,.6);
+}
+@media(max-width:680px) {
+  .venue-art-overlay {
+    background:linear-gradient(
+      145deg,
+      rgba(255,248,236,.34) 0%,
+      rgba(255,248,236,.52) 52%,
+      rgba(255,248,236,.68) 100%
+    );
+  }
+}
