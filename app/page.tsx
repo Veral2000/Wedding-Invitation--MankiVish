@@ -281,10 +281,8 @@ export default function Home() {
           <span className="heading-flourish">❧</span>
         </div>
         <div className="story-card">
-          <div className="story-monogram" aria-label="M and V">
-            <span className="monogram-letter">M</span>
-            <span className="monogram-ampersand">&amp;</span>
-            <span className="monogram-letter">V</span>
+          <div className="story-monogram story-hashtag" aria-label="Wedding hashtag ManKiVish">
+            <span className="story-hashtag-text">#ManKiVish</span>
           </div>
           <div className="story-copy">
             <p className="story-date">THE BEGINNING OF OUR STORY</p>
