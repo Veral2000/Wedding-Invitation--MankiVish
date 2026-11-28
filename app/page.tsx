@@ -1,0 +1,279 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { ArrowDown, CalendarDays, Clock3, Flower2, Heart, MapPin, Music2, Pause, Play, Sparkles } from "lucide-react";
+
+const WEDDING_DATE = new Date("2027-02-28T00:00:00+05:30");
+const MUSIC_URL = process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL;
+
+function useCountdown() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return useMemo(() => {
+    const distance = Math.max(0, WEDDING_DATE.getTime() - now);
+    return {
+      days: Math.floor(distance / 86_400_000),
+      hours: Math.floor((distance / 3_600_000) % 24),
+      minutes: Math.floor((distance / 60_000) % 60),
+      seconds: Math.floor((distance / 1000) % 60),
+      complete: distance === 0,
+    };
+  }, [now]);
+}
+
+function PetalShower() {
+  return (
+    <div className="petal-layer" aria-hidden="true">
+      {Array.from({ length: 22 }, (_, index) => (
+        <span
+          className="petal"
+          key={index}
+          style={{
+            left: `${(index * 37 + 7) % 100}%`,
+            animationDelay: `${(index % 11) * -1.7}s`,
+            animationDuration: `${13 + (index % 7) * 1.8}s`,
+            transform: `rotate(${index * 31}deg)`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Countdown() {
+  const time = useCountdown();
+  const units = [
+    ["Days", time.days],
+    ["Hours", time.hours],
+    ["Minutes", time.minutes],
+    ["Seconds", time.seconds],
+  ] as const;
+
+  return (
+    <div className="countdown-grid" aria-label="Countdown to the wedding">
+      {units.map(([label, value]) => (
+        <div className="countdown-unit" key={label}>
+          <span className="countdown-value">{String(value).padStart(2, "0")}</span>
+          <span className="countdown-label">{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MusicControl() {
+  const [playing, setPlaying] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    if (!MUSIC_URL) return;
+    const player = new Audio(MUSIC_URL);
+    player.loop = true;
+    player.volume = 0.35;
+    setAudio(player);
+    return () => {
+      player.pause();
+      player.src = "";
+    };
+  }, []);
+
+  async function toggleMusic() {
+    if (!audio) {
+      setNotice("Music will be available once the soundtrack is added.");
+      return;
+    }
+    if (playing) {
+      audio.pause();
+      setPlaying(false);
+      setNotice("");
+      return;
+    }
+    try {
+      await audio.play();
+      setPlaying(true);
+      setNotice("");
+    } catch {
+      setNotice("Your browser could not start the music. Please try again.");
+    }
+  }
+
+  return (
+    <div className="music-control-wrap">
+      <button className="music-control" onClick={toggleMusic} aria-label={playing ? "Pause music" : "Play music"}>
+        {playing ? <Pause size={15} /> : <Play size={15} />}
+        <span>{playing ? "Pause music" : "Play music"}</span>
+        <Music2 size={15} />
+      </button>
+      {notice && <span className="music-notice" role="status">{notice}</span>}
+    </div>
+  );
+}
+
+const navItems = [
+  ["Our Story", "#story"],
+  ["Celebrations", "#celebrations"],
+  ["The Venue", "#venue"],
+  ["RSVP", "#rsvp"],
+];
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [guestName, setGuestName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [attendance, setAttendance] = useState("joyfully-accept");
+  const [guests, setGuests] = useState("1");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [rsvpStatus, setRsvpStatus] = useState("");
+
+  async function submitRsvp(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setRsvpStatus("");
+    try {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ guestName, phone, attendance, guests: Number(guests), message }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to submit your RSVP.");
+      setRsvpStatus("Thank you! Your RSVP has been received.");
+      setGuestName("");
+      setPhone("");
+      setAttendance("joyfully-accept");
+      setGuests("1");
+      setMessage("");
+    } catch (error) {
+      setRsvpStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <main>
+      <PetalShower />
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="MankiVish home">
+          <span className="brand-mark">M<span>&</span>V</span>
+          <span className="brand-name">MankiVish</span>
+        </a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">
+          <span /><span />
+        </button>
+        <nav className={menuOpen ? "main-nav nav-open" : "main-nav"}>
+          {navItems.map(([label, href]) => (
+            <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
+          <a className="nav-rsvp" href="#rsvp" onClick={() => setMenuOpen(false)}>Join us</a>
+        </nav>
+        <MusicControl />
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-ornament ornament-left">✳</div>
+        <div className="hero-ornament ornament-right">✳</div>
+        <div className="hero-content">
+          <p className="eyebrow"><span /> A celebration of love & togetherness <span /></p>
+          <p className="hero-kicker">Together with our families</p>
+          <h1><span className="name-first">Mansi</span><span className="ampersand">&</span><span className="name-second">Veral</span></h1>
+          <p className="hero-subtitle">invite you to celebrate the beginning<br className="desktop-break" /> of their forever</p>
+          <div className="hero-divider"><span /><Flower2 size={19} /><span /></div>
+          <p className="hero-date">SUNDAY <i /> 28 FEBRUARY 2027</p>
+          <p className="hero-location">India <span>·</span> Save the date</p>
+          <a className="discover-link" href="#countdown"><span>Discover our celebration</span><ArrowDown size={16} /></a>
+        </div>
+        <div className="hero-bottom-note">TWO SOULS <span>·</span> ONE FOREVER</div>
+      </section>
+
+      <section className="countdown-section section-pad" id="countdown">
+        <p className="eyebrow">The day is getting closer</p>
+        <h2>Counting down to <em>forever</em></h2>
+        <Countdown />
+        <p className="countdown-note">We can&apos;t wait to celebrate with you.</p>
+      </section>
+
+      <section className="story-section section-pad" id="story">
+        <div className="section-heading">
+          <p className="eyebrow">A little bit of us</p>
+          <h2>From a hello to <em>happily ever after</em></h2>
+          <span className="heading-flourish">❧</span>
+        </div>
+        <div className="story-card">
+          <div className="story-monogram">M<span>&</span>V</div>
+          <div className="story-copy">
+            <p className="story-date">THE BEGINNING OF OUR STORY</p>
+            <h3>Some stories are written in the stars.</h3>
+            <p>Ours began with a friendship, grew through countless conversations and little moments, and slowly became a love we knew we wanted to keep choosing — for a lifetime.</p>
+            <p>Now, with the blessings of our families, we are ready to turn the next page. We would love for you to be part of our favourite chapter yet.</p>
+            <span className="signature">Mansi & Veral</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="celebrations-section section-pad" id="celebrations">
+        <div className="section-heading">
+          <p className="eyebrow">Save the moments</p>
+          <h2>Our <em>celebrations</em></h2>
+          <p className="section-intro">A few beautiful moments, made even more special with you by our side.</p>
+        </div>
+        <div className="events-placeholder">
+          <Sparkles size={23} />
+          <h3>The celebrations are taking shape</h3>
+          <p>Event names, dates, timings, venues and dress codes will be shared here soon.</p>
+        </div>
+      </section>
+
+      <section className="venue-section section-pad" id="venue">
+        <div className="venue-copy">
+          <p className="eyebrow">We would love to see you</p>
+          <h2>Meet us where <em>forever begins</em></h2>
+          <p>Venue and travel details will be added here as soon as they are confirmed. Until then, save the date and keep a little space in your calendar for us.</p>
+          <div className="venue-detail"><CalendarDays size={18} /><span>Sunday, 28 February 2027</span></div>
+          <div className="venue-detail"><MapPin size={18} /><span>Venue details coming soon</span></div>
+        </div>
+        <div className="venue-art" aria-hidden="true"><div className="venue-art-inner"><Flower2 size={54} /><span>Save<br />the date</span><small>28 · 02 · 2027</small></div></div>
+      </section>
+
+      <section className="rsvp-section section-pad" id="rsvp">
+        <div className="section-heading">
+          <p className="eyebrow">Kindly reply</p>
+          <h2>Will you join our <em>celebration?</em></h2>
+          <p className="section-intro">Your presence would mean the world to us. Please let us know if you can make it.</p>
+        </div>
+        <form className="rsvp-form" onSubmit={submitRsvp}>
+          <label>Your name<input required value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Full name" maxLength={100} /></label>
+          <label>Mobile number<input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your contact number" maxLength={20} /></label>
+          <label>Will you be joining us?
+            <select value={attendance} onChange={(e) => setAttendance(e.target.value)}>
+              <option value="joyfully-accept">Joyfully accepts</option>
+              <option value="regretfully-decline">Regretfully declines</option>
+            </select>
+          </label>
+          <label>Number of guests
+            <select value={guests} onChange={(e) => setGuests(e.target.value)}>
+              {[1, 2, 3, 4, 5, 6].map((number) => <option key={number} value={number}>{number}</option>)}
+            </select>
+          </label>
+          <label className="form-wide">A note for the couple <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Leave us a little note (optional)" rows={3} maxLength={500} /></label>
+          <button className="submit-rsvp" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Send your RSVP"} <Heart size={16} /></button>
+          {rsvpStatus && <p className="rsvp-status form-wide" role="status">{rsvpStatus}</p>}
+        </form>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-flourish">❧</div>
+        <p>With love,</p>
+        <h2>Mansi <span>&</span> Veral</h2>
+        <p className="footer-date">28 · 02 · 2027</p>
+        <p className="footer-credit">MADE WITH LOVE · MANKIVISH</p>
+      </footer>
+    </main>
+  );
+}
