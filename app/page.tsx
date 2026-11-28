@@ -203,15 +203,25 @@ const celebrationDays = [
   },
 ] as const;
 
+
+const galleryPhotos = [
+  { src: "/images/hero/Photo_1.jpeg", alt: "Mansi and Veral — photo 1" },
+  { src: "/images/hero/Photo_2.jpeg", alt: "Mansi and Veral — photo 2" },
+  { src: "/images/hero/Photo_3.jpeg", alt: "Mansi and Veral — photo 3" },
+  { src: "/images/hero/Photo_4.jpeg", alt: "Mansi and Veral — photo 4" },
+] as const;
+
 const navItems = [
   ["Our Story", "#story"],
   ["Celebrations", "#celebrations"],
+  ["Photos", "#photos"],
   ["The Venue", "#venue"],
   ["RSVP", "#rsvp"],
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const [guestName, setGuestName] = useState("");
   const [phone, setPhone] = useState("");
   const [attendance, setAttendance] = useState("joyfully-accept");
@@ -306,6 +316,52 @@ export default function Home() {
             <span className="signature">Mansi & Veral</span>
           </div>
         </div>
+      </section>
+
+
+      <section className="photo-section section-pad" id="photos">
+        <div className="section-heading">
+          <p className="eyebrow">A few moments to remember</p>
+          <h2>Our <em>photographs</em></h2>
+          <p className="section-intro">A little glimpse into our story, captured in moments we will cherish forever.</p>
+        </div>
+        <div className="photo-gallery">
+          {galleryPhotos.map((photo, index) => (
+            <button
+              className={`photo-tile photo-tile-${index + 1}`}
+              key={photo.src}
+              type="button"
+              onClick={() => setActivePhoto(index)}
+              aria-label={`View photo ${index + 1} larger`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 600px) 46vw, (max-width: 900px) 45vw, 40vw"
+                className="photo-gallery-image"
+              />
+              <span className="photo-tile-mark" aria-hidden="true">✧</span>
+            </button>
+          ))}
+        </div>
+        {activePhoto !== null && (
+          <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={() => setActivePhoto(null)}>
+            <button className="photo-lightbox-close" type="button" aria-label="Close photo" onClick={() => setActivePhoto(null)}>×</button>
+            <button className="photo-lightbox-nav photo-lightbox-prev" type="button" aria-label="Previous photo" onClick={(event) => { event.stopPropagation(); setActivePhoto((activePhoto + galleryPhotos.length - 1) % galleryPhotos.length); }}>‹</button>
+            <div className="photo-lightbox-frame" onClick={(event) => event.stopPropagation()}>
+              <Image
+                src={galleryPhotos[activePhoto].src}
+                alt={galleryPhotos[activePhoto].alt}
+                fill
+                sizes="90vw"
+                className="photo-lightbox-image"
+              />
+            </div>
+            <button className="photo-lightbox-nav photo-lightbox-next" type="button" aria-label="Next photo" onClick={(event) => { event.stopPropagation(); setActivePhoto((activePhoto + 1) % galleryPhotos.length); }}>›</button>
+            <p className="photo-lightbox-count">{activePhoto + 1} / {galleryPhotos.length}</p>
+          </div>
+        )}
       </section>
 
       <section className="celebrations-section section-pad" id="celebrations">
