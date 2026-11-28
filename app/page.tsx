@@ -359,6 +359,14 @@ export default function Home() {
           <p className="venue-note">We look forward to welcoming you.</p>
         </div>
         <div className="venue-art" aria-label="The Krati Resorts, Bareilly">
+          <Image
+            src="/images/hero/unnamed.webp"
+            alt="The Krati Resorts"
+            fill
+            sizes="(max-width: 680px) 82vw, 390px"
+            className="venue-art-image"
+          />
+          <div className="venue-art-overlay" aria-hidden="true" />
           <div className="venue-art-inner">
             <Flower2 size={48} />
             <span>The Krati<br />Resorts</span>
