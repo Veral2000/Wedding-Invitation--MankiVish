@@ -143,7 +143,7 @@ const celebrationDays = [
       {
         time: "1:30 PM Onwards",
         title: "Engagement Ceremony & Lunch",
-        image: "/images/hero/Golden%20Rings%20and%20Cream%20Florals.png",
+        image: "/images/hero/Elegant%20Burgundy%20Rings%20and%20Floral%20Diamond.png",
         dressCode: "Festive Pastels",
         description: "Powder blue, blush pink, mauve, lavender, or peach",
         colors: [
@@ -154,7 +154,7 @@ const celebrationDays = [
       {
         time: "5:30 PM Onwards",
         title: "Mehendi Ceremony & Evening Snacks",
-        image: "/images/hero/Elegant%20Golden%20Mehndi%20Paisley%20Corner.png",
+        image: "/images/hero/Elegant%20Maroon%20Mehendi%20Paisley%20and%20Henna%20Bowl.png",
         dressCode: "Vibrant & Breezy",
         description: "Fresh greens, coral, or florals",
         colors: [["Fresh green", "#79A86B"], ["Coral", "#E98B78"], ["Floral", "floral"]],
@@ -162,7 +162,7 @@ const celebrationDays = [
       {
         time: "7:30 PM Onwards",
         title: "Sangeet Night & Dinner",
-        image: "/images/hero/Golden%20Disco%20Ball%20Cocktail%20Celebration.png",
+        image: "/images/hero/Burgundy%20and%20Gold%20Sangeet%20Cocktails.png",
         dressCode: "Glam & Festive",
         description: "Emerald green, wine, rose gold, champagne, or lavender",
         colors: [
@@ -178,7 +178,7 @@ const celebrationDays = [
       {
         time: "11:00 AM Onwards",
         title: "Haldi & Lunch",
-        image: "/images/hero/Golden%20Turmeric%20Bowl%20with%20Marigolds.png",
+        image: "/images/hero/Elegant%20Burgundy%20and%20Gold%20Haldi%20Arrangement.png",
         dressCode: "Sunshine & Florals",
         description: "Yellow, marigold, peach, or floral prints",
         colors: [["Yellow", "#F3D45C"], ["Marigold", "#E9A52D"], ["Peach", "#F2B99E"], ["Floral", "floral"]],
@@ -186,7 +186,7 @@ const celebrationDays = [
       {
         time: "7:30 PM Onwards",
         title: "Wedding Ceremonies & Gala Dinner",
-        image: "/images/hero/Elegant%20Golden%20Floral%20Wedding%20Mandap.png",
+        image: "/images/hero/Elegant%20Burgundy%20and%20Gold%20Wedding%20Mandap.png",
         dressCode: "Festive Traditional",
         description: "Emerald green, royal blue, navy, mauve, or pastel pink",
         colors: [
