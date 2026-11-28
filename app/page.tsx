@@ -313,13 +313,23 @@ export default function Home() {
 
       <section className="venue-section section-pad" id="venue">
         <div className="venue-copy">
-          <p className="eyebrow">We would love to see you</p>
+          <p className="eyebrow">The place where we celebrate</p>
           <h2>Meet us where <em>forever begins</em></h2>
-          <p>Venue and travel details will be added here as soon as they are confirmed. Until then, save the date and keep a little space in your calendar for us.</p>
-          <div className="venue-detail"><CalendarDays size={18} /><span>Sunday, 28 February 2027</span></div>
-          <div className="venue-detail"><MapPin size={18} /><span>Venue details coming soon</span></div>
+          <p>We warmly invite you to join us for two days of love, laughter, and celebration. All ceremonies will take place at the same beautiful venue.</p>
+          <div className="venue-detail"><CalendarDays size={18} /><span>27–28 February 2027</span></div>
+          <div className="venue-detail"><MapPin size={18} /><span>The Krati Resorts, Bareilly</span></div>
+          <a className="venue-map-link" href="https://maps.app.goo.gl/Eh6fJ6G8tjxEoBx18" target="_blank" rel="noreferrer">
+            <MapPin size={16} /> Get directions on Google Maps <span aria-hidden="true">↗</span>
+          </a>
+          <p className="venue-note">We look forward to welcoming you.</p>
         </div>
-        <div className="venue-art" aria-hidden="true"><div className="venue-art-inner"><Flower2 size={54} /><span>Save<br />the date</span><small>28 · 02 · 2027</small></div></div>
+        <div className="venue-art" aria-label="The Krati Resorts, Bareilly">
+          <div className="venue-art-inner">
+            <Flower2 size={48} />
+            <span>The Krati<br />Resorts</span>
+            <small>BAREILLY · 27–28 FEB 2027</small>
+          </div>
+        </div>
       </section>
 
       <section className="rsvp-section section-pad" id="rsvp">
