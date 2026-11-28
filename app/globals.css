@@ -1339,3 +1339,11 @@ h2{color:#4d3027}
     flex: 0 0 16px !important;
   }
 }
+
+/* Prevent the hero's inherited text shadow from ghosting the CTA label on phones. */
+@media (max-width: 680px) {
+  .hero-watercolor .watercolor-cta {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 transparent !important;
+  }
+}
