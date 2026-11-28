@@ -330,6 +330,24 @@ export default function Home() {
             <small>BAREILLY · 27–28 FEB 2027</small>
           </div>
         </div>
+        <div className="venue-map-panel">
+          <div className="venue-map-heading">
+            <div>
+              <p className="eyebrow">Find your way to us</p>
+              <h3>The celebration <em>starts here</em></h3>
+            </div>
+            <a href="https://maps.app.goo.gl/Eh6fJ6G8tjxEoBx18" target="_blank" rel="noreferrer">Open in Google Maps ↗</a>
+          </div>
+          <div className="venue-map-frame">
+            <iframe
+              title="Map showing The Krati Resorts in Bareilly"
+              src="https://maps.google.com/maps?q=The%20Krati%20Resorts%2C%20Bareilly%2C%20Uttar%20Pradesh%2C%20India&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
       </section>
 
       <section className="rsvp-section section-pad" id="rsvp">
