@@ -1061,7 +1061,7 @@ h2{color:#4d3027}
 }
 
 
-/* Ceremony cards: individual uploaded artwork as a soft, readable background. */
+/* Ceremony cards: stronger artwork visibility with a light readability veil. */
 .event-card {
   position:relative;
   isolation:isolate;
@@ -1077,7 +1077,7 @@ h2{color:#4d3027}
   height:100%;
   object-fit:cover;
   object-position:center;
-  opacity:.62;
+  opacity:.90;
   transition:transform .55s ease, opacity .3s ease;
 }
 .event-card-shade {
@@ -1087,9 +1087,9 @@ h2{color:#4d3027}
   pointer-events:none;
   background:linear-gradient(
     145deg,
-    rgba(252,246,235,.74) 0%,
-    rgba(252,246,235,.82) 48%,
-    rgba(252,246,235,.91) 100%
+    rgba(252,246,235,.48) 0%,
+    rgba(252,246,235,.58) 48%,
+    rgba(252,246,235,.72) 100%
   );
 }
 .event-card-content {
@@ -1103,7 +1103,7 @@ h2{color:#4d3027}
 }
 .event-card:hover .event-card-image {
   transform:scale(1.045);
-  opacity:.72;
+  opacity:.96;
 }
 .event-card h4,
 .event-card .event-time,
@@ -1117,13 +1117,13 @@ h2{color:#4d3027}
 }
 @media(max-width:600px) {
   .event-card-content { padding:23px 20px 22px; }
-  .event-card-image { opacity:.58; }
+  .event-card-image { opacity:.88; }
   .event-card-shade {
     background:linear-gradient(
       145deg,
-      rgba(252,246,235,.76) 0%,
-      rgba(252,246,235,.84) 55%,
-      rgba(252,246,235,.92) 100%
+      rgba(252,246,235,.50) 0%,
+      rgba(252,246,235,.60) 55%,
+      rgba(252,246,235,.74) 100%
     );
   }
 }
