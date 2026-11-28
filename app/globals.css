@@ -568,3 +568,108 @@ h2{color:#4d3027}
 @media(max-width:360px){
   .hero-watercolor .watercolor-names{font-size:37px}
 }
+
+
+/* Mobile-first polish: portrait hero, touch targets, readable forms and compact motion */
+.site-header{min-height:82px}
+.menu-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer}
+.music-control{min-height:44px;min-width:44px;justify-content:center}
+.main-nav a,.nav-rsvp,.music-control,.menu-toggle,.watercolor-cta,.venue-map-link,.submit-rsvp{
+  -webkit-tap-highlight-color:transparent;
+}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{font-size:16px;min-height:48px}
+.rsvp-form textarea{min-height:112px;resize:vertical}
+.venue-map-frame{overflow:hidden}
+@media(max-width:680px){
+  html{scroll-padding-top:76px}
+  .site-header{height:70px;min-height:70px;padding:0 14px;gap:8px}
+  .brand{gap:7px;min-width:0}
+  .brand-mark{font-size:23px}
+  .brand-name{font-size:14px;letter-spacing:.4px}
+  .menu-toggle{order:3;margin-left:0;flex:0 0 44px}
+  .music-control-wrap{margin-left:auto;order:2}
+  .music-control{padding:0 10px;width:44px;height:44px}
+  .music-control span{display:none}
+  .main-nav{
+    top:69px;left:0;right:0;z-index:30;
+    padding:12px 18px 18px;gap:4px;
+    box-shadow:0 14px 24px rgba(57,43,36,.10);
+  }
+  .main-nav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:11px}
+  .main-nav .nav-rsvp{justify-content:center;margin-top:5px}
+  .hero-watercolor{
+    height:auto;min-height:840px;max-height:none;
+    padding:0 0 24px;background:#f3eadb;
+  }
+  .hero-watercolor .watercolor-mandap{inset:0 0 auto;height:68%;overflow:hidden}
+  .hero-watercolor .mandap-image{
+    inset:0;background-size:auto 100%;background-position:center top;
+    background-repeat:no-repeat;
+  }
+  .hero-watercolor .watercolor-vignette{
+    background:linear-gradient(180deg,transparent 0%,transparent 68%,rgba(243,234,219,.18) 78%,#f3eadb 100%);
+  }
+  .hero-watercolor .watercolor-copy{
+    position:absolute;bottom:24px;left:0;right:0;
+    width:100%;max-width:480px;margin:0 auto;padding:0 14px;
+    gap:0;background:none!important;
+  }
+  .watercolor-overline{font-size:8px;letter-spacing:1.8px;margin:0 0 5px}
+  .hero-watercolor .watercolor-names{
+    width:100%;font-size:clamp(38px,10.5vw,49px);
+    line-height:1.08;letter-spacing:0;white-space:nowrap;
+  }
+  .hero-watercolor .watercolor-names span{font-size:.56em;padding:0 .04em}
+  .watercolor-divider{margin:5px 0 7px;gap:10px}
+  .watercolor-divider svg{width:19px;height:19px}
+  .watercolor-divider span{width:54px}
+  .watercolor-date{font-size:15px;letter-spacing:3px}
+  .watercolor-location{font-size:8px;letter-spacing:1.2px;margin:5px 0 12px}
+  .watercolor-location i{padding:0 5px}
+  .watercolor-cta{min-height:46px;padding:11px 18px;font-size:10px;letter-spacing:.8px;gap:9px}
+  .section-pad{padding:66px 18px}
+  .section-heading{margin-bottom:34px}
+  .section-intro{max-width:440px;margin-left:auto;margin-right:auto}
+  .countdown-grid{width:100%;max-width:390px;margin:34px auto 18px;gap:7px}
+  .countdown-unit{min-width:0;flex:1;gap:5px}
+  .countdown-value{font-size:clamp(30px,8vw,38px)}
+  .countdown-label{font-size:7px;letter-spacing:.8px}
+  .story-monogram{min-height:160px}
+  .event-days{gap:38px}
+  .event-list{gap:13px}
+  .event-card{padding:22px 20px}
+  .event-card h4{font-size:22px;margin-bottom:17px}
+  .dress-swatch{width:24px;height:24px}
+  .venue-section{gap:30px}
+  .venue-map-heading{align-items:flex-start;flex-direction:column;gap:12px}
+  .venue-map-frame{height:270px;padding:5px}
+  .rsvp-form{gap:15px}
+  .rsvp-form label{gap:7px;font-size:9px}
+  .rsvp-form input,.rsvp-form select{min-height:50px;padding:13px}
+  .rsvp-form textarea{min-height:110px;padding:13px}
+  .submit-rsvp{min-height:50px;width:100%;justify-content:center}
+  .site-footer{padding:48px 18px 28px}
+  .petal:nth-of-type(n+15){display:none}
+  .glow-particle{opacity:.5}
+  .glow-particle:nth-of-type(n+39){display:none}
+}
+@media(max-width:390px){
+  .hero-watercolor{min-height:810px}
+  .hero-watercolor .watercolor-copy{bottom:20px;padding:0 10px}
+  .hero-watercolor .watercolor-names{font-size:37px}
+  .watercolor-date{font-size:14px;letter-spacing:2.5px}
+  .watercolor-location{font-size:7.5px;letter-spacing:1px}
+  .watercolor-cta{font-size:9px;padding:10px 14px}
+  .countdown-grid{gap:4px}
+  .countdown-value{font-size:30px}
+}
+@media(min-width:681px) and (max-width:900px){
+  .hero-watercolor{min-height:760px}
+  .hero-watercolor .watercolor-copy{bottom:3%;width:94%}
+  .hero-watercolor .watercolor-names{font-size:clamp(62px,8vw,82px)}
+  .venue-section{gap:35px}
+}
+@media(prefers-reduced-motion:reduce){
+  .petal,.glow-particle{animation:none!important}
+  .petal-layer{display:none}
+}
