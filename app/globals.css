@@ -1252,3 +1252,20 @@ h2{color:#4d3027}
     font-size:11px;
   }
 }
+
+/* Desktop landing hero: give the blessing line clear space above the names. */
+@media (min-width: 701px) {
+  .hero-watercolor .watercolor-copy {
+    bottom: 1.6% !important;
+  }
+
+  .hero-watercolor .watercolor-overline {
+    margin-bottom: 13px !important;
+  }
+
+  .hero-watercolor .watercolor-names {
+    margin-top: 7px !important;
+    font-size: clamp(56px, 6.1vw, 92px) !important;
+    line-height: 1.08 !important;
+  }
+}
