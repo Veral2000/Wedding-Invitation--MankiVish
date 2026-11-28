@@ -887,3 +887,54 @@ h2{color:#4d3027}
     margin-bottom: 9px !important;
   }
 }
+
+
+/* Keep the petal shower inside the hero and behind all invitation lettering. */
+.hero-watercolor > .petal-layer {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:2 !important;
+  overflow:hidden;
+  pointer-events:none;
+}
+.hero-watercolor > .watercolor-vignette { z-index:3 !important; }
+.hero-watercolor > .watercolor-copy { z-index:12 !important; }
+
+/* Story monogram: M & V as one horizontal, optically centered lockup. */
+.story-monogram {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:clamp(6px,1.4vw,13px);
+  width:100%;
+  white-space:nowrap;
+  text-align:center;
+  letter-spacing:0;
+  line-height:1;
+}
+.story-monogram .monogram-letter {
+  display:inline-block;
+  margin:0;
+  font-family:'Playfair Display',serif;
+  font-size:1em;
+  line-height:1;
+  letter-spacing:-.045em;
+}
+.story-monogram .monogram-ampersand {
+  display:inline-block;
+  margin:0 .04em;
+  font-family:'Great Vibes',cursive;
+  font-size:.78em;
+  line-height:1;
+  color:#ad7c43;
+  letter-spacing:0;
+  transform:translateY(.04em);
+}
+@media(max-width:680px) {
+  .story-monogram {
+    min-height:160px;
+    gap:6px;
+    font-size:clamp(70px,18vw,94px);
+  }
+}
