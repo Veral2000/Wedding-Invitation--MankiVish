@@ -323,13 +323,20 @@ function GuidedAutoScroll() {
     setEnabled(true);
   }
 
+  const controlLabel = enabled ? "Pause guided scroll" : finished ? "Replay guided tour" : "Enable guided scroll";
+
   return (
-    <div className="guided-scroll-control" aria-live="polite">
-      <span className="guided-scroll-status">{enabled ? `Guided · ${sectionLabel}` : finished ? "Guided tour complete" : "Guided scroll paused"}</span>
-      <button type="button" onClick={toggleGuidedScroll} aria-pressed={enabled}>
-        {enabled ? "Pause" : finished ? "Replay tour" : "Auto Scroll"}
-      </button>
-    </div>
+    <button
+      type="button"
+      className="guided-scroll-control"
+      onClick={toggleGuidedScroll}
+      aria-label={controlLabel}
+      aria-pressed={enabled}
+      title={`${controlLabel} · ${sectionLabel}`}
+    >
+      {enabled ? <Pause size={15} /> : <Play size={15} />}
+      <span>{enabled ? "Pause tour" : finished ? "Replay tour" : "Auto Scroll"}</span>
+    </button>
   );
 }
 
@@ -468,6 +475,7 @@ export default function Home() {
           ))}
           <a className="nav-rsvp" href="#rsvp" onClick={() => setMenuOpen(false)}>Join us</a>
         </nav>
+        <GuidedAutoScroll />
         <MusicControl />
       </header>
 
@@ -682,7 +690,6 @@ export default function Home() {
         <p className="footer-date">28 · 02 · 2027</p>
         <p className="footer-credit">MADE WITH LOVE · MANKIVISH</p>
       </footer>
-      <GuidedAutoScroll />
     </main>
   );
 }
