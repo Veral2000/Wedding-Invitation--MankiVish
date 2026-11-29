@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, CalendarDays, Flower2, Heart, MapPin, Music2, Pause, Play } from "lucide-react";
 
@@ -151,6 +151,159 @@ function MusicControl() {
   );
 }
 
+
+
+const guidedSections = [
+  { id: "home", duration: 4000 },
+  { id: "countdown", duration: 5000 },
+  { id: "story", duration: 6000 },
+  { id: "photos", duration: 6000 },
+  { id: "celebrations", duration: 11000 },
+  { id: "venue", duration: 8000 },
+  { id: "rsvp", duration: 0 },
+] as const;
+
+function GuidedAutoScroll() {
+  const [enabled, setEnabled] = useState(true);
+  const [finished, setFinished] = useState(false);
+  const [sectionLabel, setSectionLabel] = useState("Home");
+  const timerRef = useRef<number | null>(null);
+  const idleTimerRef = useRef<number | null>(null);
+  const programmaticRef = useRef(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) setEnabled(false);
+
+    const clearTimers = () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
+      timerRef.current = null;
+      idleTimerRef.current = null;
+    };
+
+    const findVisibleSection = () => {
+      const viewportHeight = window.innerHeight;
+      let bestIndex = 0;
+      let bestVisible = -1;
+      guidedSections.forEach((section, index) => {
+        const element = document.getElementById(section.id);
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const visible = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
+        if (visible > bestVisible) {
+          bestVisible = visible;
+          bestIndex = index;
+        }
+      });
+      const id = guidedSections[bestIndex].id;
+      setSectionLabel(id === "home" ? "Home" : id === "rsvp" ? "RSVP" : id.charAt(0).toUpperCase() + id.slice(1));
+      return bestIndex;
+    };
+
+    const hasActiveInteraction = () => {
+      const active = document.activeElement;
+      return Boolean(
+        document.querySelector("#primary-navigation.nav-open") ||
+        document.querySelector('[role="dialog"][aria-modal="true"]') ||
+        (active instanceof HTMLElement && active.matches("input, textarea, select, [contenteditable='true'], iframe")) ||
+        document.querySelector(".rsvp-form:focus-within")
+      );
+    };
+
+    const scheduleAdvance = (delay: number) => {
+      if (!enabled || hasActiveInteraction()) return;
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => {
+        if (!enabled || hasActiveInteraction()) return;
+        const current = findVisibleSection();
+        if (current >= guidedSections.length - 1) {
+          setFinished(true);
+          setEnabled(false);
+          return;
+        }
+        const nextIndex = current + 1;
+        const nextElement = document.getElementById(guidedSections[nextIndex].id);
+        if (!nextElement) return;
+        setSectionLabel(guidedSections[nextIndex].id === "rsvp" ? "RSVP" :
+          guidedSections[nextIndex].id.charAt(0).toUpperCase() + guidedSections[nextIndex].id.slice(1));
+        programmaticRef.current = true;
+        nextElement.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+        window.setTimeout(() => {
+          programmaticRef.current = false;
+          scheduleAdvance(guidedSections[nextIndex].duration);
+        }, reducedMotion.matches ? 50 : 1100);
+      }, delay);
+    };
+
+    const handleInteraction = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest(".guided-scroll-control")) return;
+      if (event.type === "scroll" && programmaticRef.current) return;
+      if (!enabled) return;
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+      findVisibleSection();
+      if (!hasActiveInteraction()) {
+        idleTimerRef.current = window.setTimeout(() => {
+          if (!enabled || hasActiveInteraction()) return;
+          findVisibleSection();
+          scheduleAdvance(0);
+        }, 5000);
+      }
+    };
+
+    if (enabled && !reducedMotion.matches) {
+      findVisibleSection();
+      scheduleAdvance(2500);
+      window.addEventListener("wheel", handleInteraction, { passive: true, capture: true });
+      window.addEventListener("touchstart", handleInteraction, { passive: true, capture: true });
+      window.addEventListener("pointerdown", handleInteraction, true);
+      window.addEventListener("keydown", handleInteraction, true);
+      window.addEventListener("click", handleInteraction, true);
+      window.addEventListener("scroll", handleInteraction, { passive: true, capture: true });
+      document.addEventListener("focusin", handleInteraction, true);
+      document.addEventListener("focusout", handleInteraction, true);
+    }
+
+    return () => {
+      clearTimers();
+      window.removeEventListener("wheel", handleInteraction, true);
+      window.removeEventListener("touchstart", handleInteraction, true);
+      window.removeEventListener("pointerdown", handleInteraction, true);
+      window.removeEventListener("keydown", handleInteraction, true);
+      window.removeEventListener("click", handleInteraction, true);
+      window.removeEventListener("scroll", handleInteraction, true);
+      document.removeEventListener("focusin", handleInteraction, true);
+      document.removeEventListener("focusout", handleInteraction, true);
+    };
+  }, [enabled]);
+
+  function toggleGuidedScroll() {
+    if (enabled) {
+      setEnabled(false);
+      setFinished(false);
+      return;
+    }
+    if (finished) {
+      setSectionLabel("Home");
+      document.getElementById("home")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setFinished(false);
+    }
+    setEnabled(true);
+  }
+
+  return (
+    <div className="guided-scroll-control" aria-live="polite">
+      <span className="guided-scroll-status">{enabled ? `Guided · ${sectionLabel}` : finished ? "Guided tour complete" : "Guided scroll paused"}</span>
+      <button type="button" onClick={toggleGuidedScroll} aria-pressed={enabled}>
+        {enabled ? "Pause" : finished ? "Replay tour" : "Auto Scroll"}
+      </button>
+    </div>
+  );
+}
 
 const celebrationDays = [
   {
@@ -501,6 +654,7 @@ export default function Home() {
         <p className="footer-date">28 · 02 · 2027</p>
         <p className="footer-credit">MADE WITH LOVE · MANKIVISH</p>
       </footer>
+      <GuidedAutoScroll />
     </main>
   );
 }
