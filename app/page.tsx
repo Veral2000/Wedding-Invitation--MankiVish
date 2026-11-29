@@ -94,10 +94,26 @@ function MusicControl() {
   useEffect(() => {
     if (!MUSIC_URL) return;
     const player = new Audio(MUSIC_URL);
+    let active = true;
     player.loop = true;
     player.volume = 0.35;
     setAudio(player);
+
+    // Attempt audible autoplay. Mobile browsers may block this until a user gesture.
+    player.play().then(() => {
+      if (active) {
+        setPlaying(true);
+        setNotice("");
+      }
+    }).catch(() => {
+      if (active) {
+        setPlaying(false);
+        setNotice("Tap Play music to start the soundtrack.");
+      }
+    });
+
     return () => {
+      active = false;
       player.pause();
       player.src = "";
     };
