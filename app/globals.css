@@ -100,7 +100,12 @@ h2 em{font-weight:400;color:var(--gold)}
 @keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.65}85%{opacity:.55}100%{transform:translate3d(70px,110vh,0) rotate(560deg);opacity:0}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(max-width:900px){.site-header{padding:0 22px}.main-nav{gap:15px}.main-nav a{font-size:9px}.music-control{padding:9px}.music-control span{display:none}}
-@media(max-width:680px){.site-header{height:70px}.menu-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:10px}.menu-toggle span{width:22px;height:1px;background:var(--ink)}.main-nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.main-nav.nav-open{display:flex}.main-nav a{font-size:11px;padding:9px}.nav-rsvp{text-align:center}.music-control{margin-left:auto;margin-right:8px}.hero{min-height:calc(100svh - 70px);padding:70px 18px 95px}.hero:before{inset:12px}.hero:after{inset:19px}.hero .eyebrow{font-size:8px;letter-spacing:1.5px;gap:7px;margin-bottom:35px}.hero .eyebrow span{width:14px}.name-first,.name-second{font-size:clamp(72px,20vw,112px)}.hero-date{font-size:10px;letter-spacing:1.5px}.hero-bottom-note{bottom:34px}.section-pad{padding:78px 22px}.countdown-grid{gap:10px}.countdown-unit{min-width:61px}.countdown-value{font-size:37px}.countdown-label{font-size:8px;letter-spacing:1px}.story-card{grid-template-columns:1fr}.story-monogram{min-height:190px}.story-copy{padding:32px 27px}.venue-section{grid-template-columns:1fr;gap:40px}.venue-art{max-width:280px}.rsvp-form{grid-template-columns:1fr;gap:17px}.form-wide{grid-column:auto}.submit-rsvp{grid-column:auto}.hero-ornament{font-size:100px}.ornament-left{left:-7%;top:18%}.ornament-right{right:-7%;bottom:12%}}
+@media(max-width:680px){
+  .hero-watercolor .mandap-image{
+    background-image:url('/images/hero/mankivish-wedding-divine-pavilions-mobile.webp');
+    background-position:center center;
+    background-size:cover;
+  }.site-header{height:70px}.menu-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:10px}.menu-toggle span{width:22px;height:1px;background:var(--ink)}.main-nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.main-nav.nav-open{display:flex}.main-nav a{font-size:11px;padding:9px}.nav-rsvp{text-align:center}.music-control{margin-left:auto;margin-right:8px}.hero{min-height:calc(100svh - 70px);padding:70px 18px 95px}.hero:before{inset:12px}.hero:after{inset:19px}.hero .eyebrow{font-size:8px;letter-spacing:1.5px;gap:7px;margin-bottom:35px}.hero .eyebrow span{width:14px}.name-first,.name-second{font-size:clamp(72px,20vw,112px)}.hero-date{font-size:10px;letter-spacing:1.5px}.hero-bottom-note{bottom:34px}.section-pad{padding:78px 22px}.countdown-grid{gap:10px}.countdown-unit{min-width:61px}.countdown-value{font-size:37px}.countdown-label{font-size:8px;letter-spacing:1px}.story-card{grid-template-columns:1fr}.story-monogram{min-height:190px}.story-copy{padding:32px 27px}.venue-section{grid-template-columns:1fr;gap:40px}.venue-art{max-width:280px}.rsvp-form{grid-template-columns:1fr;gap:17px}.form-wide{grid-column:auto}.submit-rsvp{grid-column:auto}.hero-ornament{font-size:100px}.ornament-left{left:-7%;top:18%}.ornament-right{right:-7%;bottom:12%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.discover-link svg{animation:none}.petal{display:none}}
 
 
@@ -463,6 +468,7 @@ h2{color:#4d3027}
 .hero-watercolor .mandap-image{
   position:absolute;inset:0;
   background-image:url('/images/hero/mankivish-wedding-landing.webp');
+  /* Dedicated portrait artwork for small screens; desktop artwork remains unchanged. */
   background-repeat:no-repeat;background-position:center center;
   background-size:cover;
   transform:scale(1.002);
