@@ -44,14 +44,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please check the guest count and message length." }, { status: 400 });
   }
 
+  // New Supabase secret keys (sb_secret_...) are opaque API keys, not JWTs.
+  // Send them only in the apikey header. Legacy service_role keys are JWTs
+  // and continue to use the Authorization: Bearer header.
+  const headers: Record<string, string> = {
+    apikey: serviceRoleKey,
+    "Content-Type": "application/json",
+    Prefer: "return=minimal",
+  };
+
+  if (!serviceRoleKey.startsWith("sb_secret_")) {
+    headers.Authorization = `Bearer ${serviceRoleKey}`;
+  }
+
   const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rsvps`, {
     method: "POST",
-    headers: {
-      apikey: serviceRoleKey,
-      Authorization: `Bearer ${serviceRoleKey}`,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
+    headers,
     body: JSON.stringify({
       guest_name: guestName,
       phone,
@@ -63,6 +71,8 @@ export async function POST(request: Request) {
   });
 
   if (!response.ok) {
+    const errorDetails = await response.text();
+    console.error("Supabase RSVP insert failed:", response.status, errorDetails);
     return NextResponse.json({ error: "We could not save your RSVP. Please try again later." }, { status: 502 });
   }
 
