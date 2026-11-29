@@ -1480,8 +1480,10 @@ h2{color:#4d3027}
   gap: clamp(18px, 4vw, 48px);
   padding: clamp(28px, 5vw, 52px);
   border: 1px solid rgba(173,124,67,.42);
-  background: linear-gradient(135deg, #fcf8f0, #f3e9d9);
-  box-shadow: 0 18px 50px rgba(77,39,27,.06);
+  background:
+    linear-gradient(135deg, rgba(255,250,247,.82), rgba(255,245,240,.78)),
+    url("/images/hero/Burgundy%20Indian%20Families%20Greeting.png") center 48% / cover no-repeat;
+  box-shadow: 0 18px 50px rgba(77,39,27,.12);
   position: relative;
 }
 .family-invitation:before {
