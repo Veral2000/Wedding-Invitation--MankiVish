@@ -164,9 +164,6 @@ const guidedSections = [
 ] as const;
 
 function GuidedAutoScroll() {
-  const [enabled, setEnabled] = useState(true);
-  const [finished, setFinished] = useState(false);
-  const [sectionLabel, setSectionLabel] = useState("Home");
   const timerRef = useRef<number | null>(null);
   const idleTimerRef = useRef<number | null>(null);
   const programmaticRef = useRef(false);
@@ -174,7 +171,7 @@ function GuidedAutoScroll() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) setEnabled(false);
+    if (reducedMotion.matches) return;
 
     const clearTimers = () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
@@ -197,8 +194,26 @@ function GuidedAutoScroll() {
           bestIndex = index;
         }
       });
-      const id = guidedSections[bestIndex].id;
-      setSectionLabel(id === "home" ? "Home" : id === "rsvp" ? "RSVP" : id.charAt(0).toUpperCase() + id.slice(1));
+
+      if (guidedSections[bestIndex].id === "celebrations") {
+        const cards = Array.from(document.querySelectorAll<HTMLElement>("#celebrations .event-card"));
+        if (cards.length) {
+          const viewportCenter = window.innerHeight / 2;
+          let nearestIndex = 0;
+          let nearestDistance = Number.POSITIVE_INFINITY;
+          cards.forEach((card, index) => {
+            const rect = card.getBoundingClientRect();
+            const distance = Math.abs((rect.top + rect.bottom) / 2 - viewportCenter);
+            if (distance < nearestDistance) {
+              nearestDistance = distance;
+              nearestIndex = index;
+            }
+          });
+          celebrationCardIndexRef.current = nearestIndex;
+        }
+      } else {
+        celebrationCardIndexRef.current = 0;
+      }
       return bestIndex;
     };
 
@@ -213,88 +228,84 @@ function GuidedAutoScroll() {
     };
 
     const scheduleAdvance = (delay: number) => {
-      if (!enabled || hasActiveInteraction()) return;
+      if (hasActiveInteraction()) return;
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
       timerRef.current = window.setTimeout(() => {
-        if (!enabled || hasActiveInteraction()) return;
+        if (hasActiveInteraction()) return;
         const current = findVisibleSection();
 
-        // Give every celebration card its own four-second viewing window before
-        // allowing the guided tour to leave the celebrations section.
+        // Let guests view each celebration card for four seconds before moving on.
         if (guidedSections[current].id === "celebrations") {
           const cards = Array.from(document.querySelectorAll<HTMLElement>("#celebrations .event-card"));
-          if (cards.length) {
-            const nextCard = cards[celebrationCardIndexRef.current + 1];
-            if (nextCard) {
-              celebrationCardIndexRef.current += 1;
-              programmaticRef.current = true;
-              nextCard.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
-              window.setTimeout(() => {
-                programmaticRef.current = false;
-                scheduleAdvance(4000);
-              }, reducedMotion.matches ? 50 : 900);
-              return;
-            }
-            celebrationCardIndexRef.current = 0;
+          const nextCard = cards[celebrationCardIndexRef.current + 1];
+          if (nextCard) {
+            celebrationCardIndexRef.current += 1;
+            programmaticRef.current = true;
+            nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            window.setTimeout(() => {
+              programmaticRef.current = false;
+              scheduleAdvance(4000);
+            }, 900);
+            return;
           }
+          celebrationCardIndexRef.current = 0;
         }
 
-        if (current >= guidedSections.length - 1) {
-          setFinished(true);
-          setEnabled(false);
-          return;
-        }
+        // RSVP is the final destination; never scroll past or cycle the page.
+        if (guidedSections[current].id === "rsvp" || current >= guidedSections.length - 1) return;
+
         const nextIndex = current + 1;
         const nextElement = document.getElementById(guidedSections[nextIndex].id);
         if (!nextElement) return;
-        setSectionLabel(guidedSections[nextIndex].id === "rsvp" ? "RSVP" :
-          guidedSections[nextIndex].id.charAt(0).toUpperCase() + guidedSections[nextIndex].id.slice(1));
         programmaticRef.current = true;
-        nextElement.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+        nextElement.scrollIntoView({ behavior: "smooth", block: "start" });
         window.setTimeout(() => {
           programmaticRef.current = false;
           scheduleAdvance(guidedSections[nextIndex].duration);
-        }, reducedMotion.matches ? 50 : 1100);
+        }, 1100);
       }, delay);
     };
 
     const waitForIdle = () => {
+      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
       idleTimerRef.current = window.setTimeout(() => {
-        if (!enabled) return;
+        idleTimerRef.current = null;
         if (hasActiveInteraction()) {
           waitForIdle();
           return;
         }
-        findVisibleSection();
-        scheduleAdvance(0);
+        const current = findVisibleSection();
+        if (guidedSections[current].id === "rsvp") return;
+        // Resume from the section/card currently in view, never from an earlier step.
+        scheduleAdvance(guidedSections[current].duration);
       }, 5000);
     };
 
     const handleInteraction = (event: Event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest(".guided-scroll-control")) return;
       if (event.type === "scroll" && programmaticRef.current) return;
-      if (!enabled) return;
+
+      // A real user action interrupts an in-progress smooth scroll immediately.
+      if (programmaticRef.current && event.type !== "scroll") {
+        programmaticRef.current = false;
+        window.scrollTo(window.scrollX, window.scrollY);
+      }
+
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
       timerRef.current = null;
-      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
-      idleTimerRef.current = null;
       findVisibleSection();
       waitForIdle();
     };
 
-    if (enabled && !reducedMotion.matches) {
-      findVisibleSection();
-      scheduleAdvance(2500);
-      window.addEventListener("wheel", handleInteraction, { passive: true, capture: true });
-      window.addEventListener("touchstart", handleInteraction, { passive: true, capture: true });
-      window.addEventListener("pointerdown", handleInteraction, true);
-      window.addEventListener("keydown", handleInteraction, true);
-      window.addEventListener("click", handleInteraction, true);
-      window.addEventListener("scroll", handleInteraction, { passive: true, capture: true });
-      document.addEventListener("focusin", handleInteraction, true);
-      document.addEventListener("focusout", handleInteraction, true);
-    }
+    findVisibleSection();
+    scheduleAdvance(2500);
+    window.addEventListener("wheel", handleInteraction, { passive: true, capture: true });
+    window.addEventListener("touchstart", handleInteraction, { passive: true, capture: true });
+    window.addEventListener("pointerdown", handleInteraction, true);
+    window.addEventListener("keydown", handleInteraction, true);
+    window.addEventListener("click", handleInteraction, true);
+    window.addEventListener("scroll", handleInteraction, { passive: true, capture: true });
+    document.addEventListener("focusin", handleInteraction, true);
+    document.addEventListener("focusout", handleInteraction, true);
 
     return () => {
       clearTimers();
@@ -307,37 +318,9 @@ function GuidedAutoScroll() {
       document.removeEventListener("focusin", handleInteraction, true);
       document.removeEventListener("focusout", handleInteraction, true);
     };
-  }, [enabled]);
+  }, []);
 
-  function toggleGuidedScroll() {
-    if (enabled) {
-      setEnabled(false);
-      setFinished(false);
-      return;
-    }
-    if (finished) {
-      setSectionLabel("Home");
-      document.getElementById("home")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      setFinished(false);
-    }
-    setEnabled(true);
-  }
-
-  const controlLabel = enabled ? "Pause guided scroll" : finished ? "Replay guided tour" : "Enable guided scroll";
-
-  return (
-    <button
-      type="button"
-      className="guided-scroll-control"
-      onClick={toggleGuidedScroll}
-      aria-label={controlLabel}
-      aria-pressed={enabled}
-      title={`${controlLabel} · ${sectionLabel}`}
-    >
-      {enabled ? <Pause size={15} /> : <Play size={15} />}
-      <span>{enabled ? "Pause tour" : finished ? "Replay tour" : "Auto Scroll"}</span>
-    </button>
-  );
+  return null;
 }
 
 const celebrationDays = [
@@ -475,7 +458,6 @@ export default function Home() {
           ))}
           <a className="nav-rsvp" href="#rsvp" onClick={() => setMenuOpen(false)}>Join us</a>
         </nav>
-        <GuidedAutoScroll />
         <MusicControl />
       </header>
 
@@ -683,6 +665,7 @@ export default function Home() {
         </form>
       </section>
 
+      <GuidedAutoScroll />
       <footer className="site-footer">
         <div className="footer-flourish">❧</div>
         <p>With love,</p>
