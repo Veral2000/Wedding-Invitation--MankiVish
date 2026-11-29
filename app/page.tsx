@@ -158,7 +158,7 @@ const guidedSections = [
   { id: "countdown", duration: 5000 },
   { id: "story", duration: 6000 },
   { id: "photos", duration: 6000 },
-  { id: "celebrations", duration: 11000 },
+  { id: "celebrations", duration: 4000 },
   { id: "venue", duration: 8000 },
   { id: "rsvp", duration: 0 },
 ] as const;
@@ -217,6 +217,36 @@ function GuidedAutoScroll() {
       timerRef.current = window.setTimeout(() => {
         if (!enabled || hasActiveInteraction()) return;
         const current = findVisibleSection();
+
+        // Give every celebration card its own four-second viewing window before
+        // allowing the guided tour to leave the celebrations section.
+        if (guidedSections[current].id === "celebrations") {
+          const cards = Array.from(document.querySelectorAll<HTMLElement>("#celebrations .event-card"));
+          if (cards.length) {
+            const viewportMidpoint = window.innerHeight / 2;
+            let visibleCardIndex = 0;
+            let nearestDistance = Number.POSITIVE_INFINITY;
+            cards.forEach((card, index) => {
+              const rect = card.getBoundingClientRect();
+              const distance = Math.abs((rect.top + rect.bottom) / 2 - viewportMidpoint);
+              if (distance < nearestDistance) {
+                nearestDistance = distance;
+                visibleCardIndex = index;
+              }
+            });
+            const nextCard = cards[visibleCardIndex + 1];
+            if (nextCard) {
+              programmaticRef.current = true;
+              nextCard.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
+              window.setTimeout(() => {
+                programmaticRef.current = false;
+                scheduleAdvance(4000);
+              }, reducedMotion.matches ? 50 : 900);
+              return;
+            }
+          }
+        }
+
         if (current >= guidedSections.length - 1) {
           setFinished(true);
           setEnabled(false);
