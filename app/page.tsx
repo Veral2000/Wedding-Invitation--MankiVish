@@ -236,6 +236,18 @@ function GuidedAutoScroll() {
       }, delay);
     };
 
+    const waitForIdle = () => {
+      idleTimerRef.current = window.setTimeout(() => {
+        if (!enabled) return;
+        if (hasActiveInteraction()) {
+          waitForIdle();
+          return;
+        }
+        findVisibleSection();
+        scheduleAdvance(0);
+      }, 5000);
+    };
+
     const handleInteraction = (event: Event) => {
       const target = event.target;
       if (target instanceof Element && target.closest(".guided-scroll-control")) return;
@@ -246,13 +258,7 @@ function GuidedAutoScroll() {
       if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
       idleTimerRef.current = null;
       findVisibleSection();
-      if (!hasActiveInteraction()) {
-        idleTimerRef.current = window.setTimeout(() => {
-          if (!enabled || hasActiveInteraction()) return;
-          findVisibleSection();
-          scheduleAdvance(0);
-        }, 5000);
-      }
+      waitForIdle();
     };
 
     if (enabled && !reducedMotion.matches) {
