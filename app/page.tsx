@@ -170,6 +170,7 @@ function GuidedAutoScroll() {
   const timerRef = useRef<number | null>(null);
   const idleTimerRef = useRef<number | null>(null);
   const programmaticRef = useRef(false);
+  const celebrationCardIndexRef = useRef(0);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -223,19 +224,9 @@ function GuidedAutoScroll() {
         if (guidedSections[current].id === "celebrations") {
           const cards = Array.from(document.querySelectorAll<HTMLElement>("#celebrations .event-card"));
           if (cards.length) {
-            const viewportMidpoint = window.innerHeight / 2;
-            let visibleCardIndex = 0;
-            let nearestDistance = Number.POSITIVE_INFINITY;
-            cards.forEach((card, index) => {
-              const rect = card.getBoundingClientRect();
-              const distance = Math.abs((rect.top + rect.bottom) / 2 - viewportMidpoint);
-              if (distance < nearestDistance) {
-                nearestDistance = distance;
-                visibleCardIndex = index;
-              }
-            });
-            const nextCard = cards[visibleCardIndex + 1];
+            const nextCard = cards[celebrationCardIndexRef.current + 1];
             if (nextCard) {
+              celebrationCardIndexRef.current += 1;
               programmaticRef.current = true;
               nextCard.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
               window.setTimeout(() => {
@@ -244,6 +235,7 @@ function GuidedAutoScroll() {
               }, reducedMotion.matches ? 50 : 900);
               return;
             }
+            celebrationCardIndexRef.current = 0;
           }
         }
 
