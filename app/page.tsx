@@ -160,6 +160,7 @@ const guidedSections = [
   { id: "photos", duration: 6000 },
   { id: "celebrations", duration: 4000 },
   { id: "venue", duration: 8000 },
+  { id: "families", duration: 6500 },
   { id: "rsvp", duration: 0 },
 ] as const;
 
@@ -403,6 +404,7 @@ const navItems = [
   ["Celebrations", "#celebrations"],
   ["Photos", "#photos"],
   ["The Venue", "#venue"],
+  ["Families", "#families"],
   ["RSVP", "#rsvp"],
 ];
 
@@ -636,6 +638,32 @@ export default function Home() {
               allowFullScreen
             />
           </div>
+        </div>
+      </section>
+
+      <section className="family-section section-pad" id="families">
+        <div className="section-heading">
+          <p className="eyebrow">With love and blessings</p>
+          <h2>Together with <em>our families</em></h2>
+          <p className="section-intro">As we begin this beautiful new chapter, our families joyfully invite you to celebrate with us.</p>
+          <span className="heading-flourish">❧</span>
+        </div>
+        <div className="family-invitation">
+          <article className="family-card">
+            <p className="family-label">The Bride</p>
+            <h3>Mansi Bisht</h3>
+            <span className="family-divider" aria-hidden="true">✦</span>
+            <p className="family-relation">Daughter of</p>
+            <p className="family-parents">Kalam Bisht<br />&amp; Geeta Bisht</p>
+          </article>
+          <div className="family-ampersand" aria-hidden="true">&amp;</div>
+          <article className="family-card">
+            <p className="family-label">The Groom</p>
+            <h3>Veral Agarwal</h3>
+            <span className="family-divider" aria-hidden="true">✦</span>
+            <p className="family-relation">Son of</p>
+            <p className="family-parents">Anil Agarwal<br />&amp; Amrita Agarwal</p>
+          </article>
         </div>
       </section>
 
