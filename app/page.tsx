@@ -643,7 +643,7 @@ export default function Home() {
         <div className="section-heading">
           <p className="eyebrow">Kindly reply</p>
           <h2>We would be delighted to have you join our <em>celebration.</em></h2>
-          <p className="section-intro">Your presence would mean so much to us and make our special day even more memorable. We would love to know if you’ll be able to make it.</p>
+          <p className="section-intro">We would love to know if you’ll be able to make it.</p>
         </div>
         <form className="rsvp-form" onSubmit={submitRsvp}>
           <label>Your name<input autoComplete="name" required value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Full name" maxLength={100} /></label>
