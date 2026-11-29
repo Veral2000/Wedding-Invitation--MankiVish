@@ -857,7 +857,7 @@ h2{color:#4d3027}
 /* Use the dedicated portrait artwork on phones; desktop keeps the landscape artwork. */
 @media (max-width: 680px) {
   .hero-watercolor .mandap-image {
-    background-image: url('/images/hero/mankivish-wedding-landing-mobile_3.webp') !important;
+    background-image: url('/images/hero/mankivish-wedding-divine-pavilions-mobile.webp') !important;
     background-size: cover !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
