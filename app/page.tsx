@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowDown, CalendarDays, Flower2, Heart, MapPin, Music2, Pause, Play } from "lucide-react";
 
 const WEDDING_DATE = new Date("2027-02-28T00:00:00+05:30");
-const MUSIC_URL = process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL;
+const MUSIC_URL = process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL || "/audio/channa-ve-30-seconds.mp3";
 
 function useCountdown() {
   const [now, setNow] = useState(() => Date.now());
