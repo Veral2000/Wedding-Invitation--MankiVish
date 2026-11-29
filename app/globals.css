@@ -1464,3 +1464,91 @@ h2{color:#4d3027}
   .photo-gallery-image { transition: none; }
 }
 
+
+
+/* Family invitation — warm, formal and responsive. */
+.family-section {
+  background: #f7f1e7;
+  position: relative;
+}
+.family-invitation {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid rgba(173,124,67,.42);
+  background: linear-gradient(135deg, #fcf8f0, #f3e9d9);
+  box-shadow: 0 18px 50px rgba(77,39,27,.06);
+  position: relative;
+}
+.family-invitation:before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(173,124,67,.2);
+  pointer-events: none;
+}
+.family-card {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 14px 8px;
+}
+.family-label {
+  margin: 0 0 14px;
+  color: #ad7c43;
+  font-size: 9px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+.family-card h3 {
+  margin: 0;
+  color: #792923;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 3.3vw, 37px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.family-divider {
+  display: block;
+  margin: 17px 0 13px;
+  color: #ad7c43;
+  font-size: 14px;
+}
+.family-relation {
+  margin: 0 0 8px;
+  color: #8a7867;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+}
+.family-parents {
+  margin: 0;
+  color: #59483b;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.65;
+}
+.family-ampersand {
+  position: relative;
+  z-index: 1;
+  color: #ad7c43;
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+}
+@media(max-width:680px) {
+  .family-section.section-pad { padding: 48px 18px; }
+  .family-section .section-heading { margin-bottom: 25px; }
+  .family-invitation {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 27px 20px;
+  }
+  .family-card { padding: 15px 4px; }
+  .family-card h3 { font-size: 29px; }
+  .family-ampersand { text-align: center; font-size: 38px; line-height: 1; }
+  .family-divider { margin: 12px 0 9px; }
+}
