@@ -1804,3 +1804,12 @@ h2{color:#4d3027}
 @media(prefers-reduced-motion:reduce) {
   .venue-calendar-link { transition:none; }
 }
+
+
+/* Keep the two venue actions vertically stacked on desktop and mobile. */
+.venue-copy .venue-map-link,
+.venue-copy .venue-calendar-link {
+  display:flex;
+  width:fit-content;
+  max-width:100%;
+}
