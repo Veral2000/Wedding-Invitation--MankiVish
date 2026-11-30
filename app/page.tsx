@@ -157,6 +157,7 @@ const guidedSections = [
   { id: "home", duration: 4000 },
   { id: "countdown", duration: 5000 },
   { id: "story", duration: 6000 },
+  { id: "families", duration: 6000 },
   { id: "photos", duration: 6000 },
   { id: "celebrations", duration: 4000 },
   { id: "venue", duration: 8000 },
@@ -400,6 +401,7 @@ const galleryPhotos = [
 
 const navItems = [
   ["Our Story", "#story"],
+  ["Families", "#families"],
   ["Celebrations", "#celebrations"],
   ["Photos", "#photos"],
   ["The Venue", "#venue"],
@@ -505,6 +507,32 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="families-section section-pad" id="families">
+        <div className="section-heading">
+          <p className="eyebrow">With love and blessings</p>
+          <h2>Together with <em>our families</em></h2>
+          <p className="section-intro">As we begin this beautiful new chapter, our families joyfully invite you to celebrate with us.</p>
+        </div>
+        <div className="families-grid">
+          <article className="family-card bride-family-card">
+            <span className="family-card-ornament" aria-hidden="true">❧</span>
+            <p className="family-role">THE BRIDE</p>
+            <h3>Mansi Bisht</h3>
+            <span className="family-parent-label">Daughter of</span>
+            <p className="family-parent-names">Kalam Bisht <span>&amp;</span> Geeta Bisht</p>
+            <span className="family-card-rule" aria-hidden="true"><i />✦<i /></span>
+          </article>
+          <div className="families-ampersand" aria-hidden="true">&amp;</div>
+          <article className="family-card groom-family-card">
+            <span className="family-card-ornament" aria-hidden="true">❧</span>
+            <p className="family-role">THE GROOM</p>
+            <h3>Veral Agarwal</h3>
+            <span className="family-parent-label">Son of</span>
+            <p className="family-parent-names">Anil Agarwal <span>&amp;</span> Amrita Agarwal</p>
+            <span className="family-card-rule" aria-hidden="true"><i />✦<i /></span>
+          </article>
+        </div>
+      </section>
 
       <section className="photo-section section-pad" id="photos">
         <div className="section-heading">
