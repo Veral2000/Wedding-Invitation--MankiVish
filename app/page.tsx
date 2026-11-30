@@ -634,7 +634,7 @@ export default function Home() {
             <MapPin size={16} /> Get directions on Google Maps <ExternalLink size={13} aria-hidden="true" />
           </a>
           <a className="venue-calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mansi%20%26%20Veral%20%E2%80%94%20Wedding&dates=20270228%2F20270301&details=Wedding%20ceremony%20begins%20at%207%3A30%20PM%20onwards.%20Please%20set%20a%20reminder%20for%202%20days%20before.&location=The%20Krati%20Resorts%2C%20Bareilly%2C%20Uttar%20Pradesh%2C%20India&ctz=Asia%2FKolkata" target="_blank" rel="noreferrer">
-            <CalendarPlus size={16} /> Save Wedding Day <span aria-hidden="true">↗</span>
+            <CalendarPlus size={16} /> Save Wedding Day <ExternalLink size={13} aria-hidden="true" />
           </a>
           <p className="venue-note">We look forward to welcoming you.</p>
         </div>
