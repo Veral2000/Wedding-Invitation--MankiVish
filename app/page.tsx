@@ -737,8 +737,8 @@ export default function Home() {
       <GuidedAutoScroll />
       <footer className="site-footer">
         <div className="footer-flourish">❧</div>
-        <p>With love,</p>
-        <h2>Mansi <span>&</span> Veral</h2>
+        <p>With love and blessings,</p>
+        <h2>Agarwal <span>&</span> Bisht</h2>
         <p className="footer-date">28 · 02 · 2027</p>
         <p className="footer-credit">MADE WITH LOVE · MANKIVISH</p>
       </footer>
