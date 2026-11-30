@@ -333,11 +333,10 @@ const celebrationDays = [
         title: "Engagement",
         hospitality: "Followed by a celebratory lunch",
         image: "/images/hero/Elegant%20Burgundy%20Rings%20and%20Floral%20Diamond.png",
-        dressCode: "Festive Pastels",
-        description: "Powder blue, blush pink, mauve, lavender, or peach",
+        dressCode: "Pastel Palette",
+        description: "Pastel blue, pink, and peach",
         colors: [
-          ["Powder blue", "#AFCBE5"], ["Blush pink", "#E8B9BE"], ["Mauve", "#B58AA5"],
-          ["Lavender", "#C5B5DF"], ["Peach", "#F2B99E"],
+          ["Pastel blue", "#AFCBE5"], ["Pink", "#E8B9BE"], ["Peach", "#F2B99E"],
         ],
       },
       {
@@ -351,14 +350,13 @@ const celebrationDays = [
       },
       {
         time: "7:30 PM Onwards",
-        title: "Sangeet",
+        title: "Sangeet Night",
         hospitality: "Dinner to follow",
         image: "/images/hero/Burgundy%20and%20Gold%20Sangeet%20Cocktails.png",
-        dressCode: "Glam & Festive",
-        description: "Emerald green, wine, rose gold, champagne, or lavender",
+        dressCode: "Evening Palette",
+        description: "Emerald green, wine, and blue",
         colors: [
-          ["Emerald green", "#176B50"], ["Wine", "#722F46"], ["Rose gold", "#B97870"],
-          ["Champagne", "#D8C69A"], ["Lavender", "#C5B5DF"],
+          ["Emerald green", "#176B50"], ["Wine", "#722F46"], ["Blue", "#315DA8"],
         ],
       },
     ],
@@ -377,14 +375,13 @@ const celebrationDays = [
       },
       {
         time: "7:30 PM Onwards",
-        title: "Wedding Ceremonies",
+        title: "Wedding",
         hospitality: "Gala dinner to follow",
         image: "/images/hero/Elegant%20Burgundy%20and%20Gold%20Wedding%20Mandap.png",
-        dressCode: "Festive Traditional",
-        description: "Emerald green, royal blue, navy, mauve, or pastel pink",
+        dressCode: "Classic Elegance",
+        description: "Pastel pink, navy blue, and ivory",
         colors: [
-          ["Emerald green", "#176B50"], ["Royal blue", "#315DA8"], ["Navy", "#202E50"],
-          ["Mauve", "#B58AA5"], ["Pastel pink", "#E8B9BE"],
+          ["Pastel pink", "#E8B9BE"], ["Navy blue", "#202E50"], ["Ivory", "#F3EBDD"],
         ],
       },
     ],
@@ -605,8 +602,8 @@ export default function Home() {
                     />
                     <div className="event-card-shade" aria-hidden="true" />
                     <div className="event-card-content">
-                      <div className="event-time">{event.time}</div>
                       <h4>{event.title}</h4>
+                      <div className="event-time">{event.time}</div>
                       <p className="event-hospitality">{event.hospitality}</p>
                       <div className="event-dress-label">Dress Code · {event.dressCode}</div>
                       <p className="event-dress-description">{event.description}</p>
