@@ -1735,3 +1735,25 @@ h2{color:#4d3027}
 @media(prefers-reduced-motion:reduce) {
   .contact-actions a { transition: none; }
 }
+
+
+/* Clear visual rhythm between the Families and Photos chapters. */
+.families-section {
+  padding-top: 92px;
+  padding-bottom: 64px;
+  background: #fbf7ef;
+  border-bottom: 1px solid rgba(173,124,67,.22);
+}
+.photo-section {
+  padding-top: 66px;
+  background: #f0e7d8;
+  border-top: 1px solid rgba(255,250,241,.9);
+}
+@media (max-width: 680px) {
+  .families-section.section-pad {
+    padding: 62px 18px 42px;
+  }
+  .photo-section.section-pad {
+    padding: 48px 18px 66px;
+  }
+}
