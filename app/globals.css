@@ -1771,3 +1771,36 @@ h2{color:#4d3027}
     margin-bottom: 14px;
   }
 }
+
+
+/* Secondary calendar action in the venue invitation block. */
+.venue-calendar-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:12px;
+  padding:13px 19px;
+  border:1px solid rgba(173,124,67,.78);
+  color:#792923;
+  background:transparent;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.venue-calendar-link:hover,
+.venue-calendar-link:focus-visible {
+  color:#fff8ec;
+  border-color:#792923;
+  background:#792923;
+}
+.venue-calendar-link:focus-visible {
+  outline:2px solid #ad7c43;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .venue-calendar-link { transition:none; }
+}
