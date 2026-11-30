@@ -370,8 +370,8 @@ const celebrationDays = [
         hospitality: "Followed by lunch",
         image: "/images/hero/Elegant%20Burgundy%20and%20Gold%20Haldi%20Arrangement.png",
         dressCode: "Sunshine & Florals",
-        description: "Yellow, marigold, peach, or floral prints",
-        colors: [["Yellow", "#F3D45C"], ["Marigold", "#E9A52D"], ["Peach", "#F2B99E"], ["Floral", "floral"]],
+        description: "Yellow, peach, or floral prints",
+        colors: [["Yellow", "#F3D45C"], ["Peach", "#F2B99E"], ["Floral", "floral"]],
       },
       {
         time: "7:30 PM Onwards",
