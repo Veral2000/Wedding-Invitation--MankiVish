@@ -519,7 +519,7 @@ export default function Home() {
             <p className="family-role">THE BRIDE</p>
             <h3>Mansi Bisht</h3>
             <span className="family-parent-label">Daughter of</span>
-            <p className="family-parent-names">Kalam Bisht <span>&amp;</span> Geeta Bisht</p>
+            <p className="family-parent-names">Mrs Geeta Bisht<br />Mr K S Bisht</p>
             <span className="family-card-rule" aria-hidden="true"><i />✦<i /></span>
           </article>
           <div className="families-ampersand" aria-hidden="true">&amp;</div>
@@ -528,7 +528,7 @@ export default function Home() {
             <p className="family-role">THE GROOM</p>
             <h3>Veral Agarwal</h3>
             <span className="family-parent-label">Son of</span>
-            <p className="family-parent-names">Anil Agarwal <span>&amp;</span> Amrita Agarwal</p>
+            <p className="family-parent-names">Mrs Amrita Agarwal<br />Mr Anil Agarwal</p>
             <span className="family-card-rule" aria-hidden="true"><i />✦<i /></span>
           </article>
         </div>
