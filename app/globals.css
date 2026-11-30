@@ -1757,3 +1757,17 @@ h2{color:#4d3027}
     padding: 48px 18px 66px;
   }
 }
+
+
+/* Celebration cards: give event times a little more visual emphasis. */
+.event-card .event-time {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 0 0 16px;
+}
+@media (max-width: 600px) {
+  .event-card .event-time {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+}
