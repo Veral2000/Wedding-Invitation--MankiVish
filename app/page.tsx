@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, CalendarDays, CalendarPlus, Flower2, Heart, MapPin, MessageCircle, Music2, Pause, Phone, Play } from "lucide-react";
+import { ArrowDown, CalendarDays, CalendarPlus, ExternalLink, Flower2, Heart, MapPin, MessageCircle, Music2, Pause, Phone, Play } from "lucide-react";
 
 const WEDDING_DATE = new Date("2027-02-28T00:00:00+05:30");
 const MUSIC_URL = process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL || "/audio/RHTDM-Rain%20theme%20Base%20Boosted%20Music.mp3.mpeg";
@@ -631,7 +631,7 @@ export default function Home() {
           <div className="venue-detail"><CalendarDays size={18} /><span>27–28 February 2027</span></div>
           <div className="venue-detail"><MapPin size={18} /><span>The Krati Resorts, Bareilly</span></div>
           <a className="venue-map-link" href="https://maps.app.goo.gl/Eh6fJ6G8tjxEoBx18" target="_blank" rel="noreferrer">
-            <MapPin size={16} /> Get directions on Google Maps <span aria-hidden="true">↗</span>
+            <MapPin size={16} /> Get directions on Google Maps <ExternalLink size={13} aria-hidden="true" />
           </a>
           <a className="venue-calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mansi%20%26%20Veral%20%E2%80%94%20Wedding&dates=20270228%2F20270301&details=Wedding%20ceremony%20begins%20at%207%3A30%20PM%20onwards.%20Please%20set%20a%20reminder%20for%202%20days%20before.&location=The%20Krati%20Resorts%2C%20Bareilly%2C%20Uttar%20Pradesh%2C%20India&ctz=Asia%2FKolkata" target="_blank" rel="noreferrer">
             <CalendarPlus size={16} /> Save Wedding Day <span aria-hidden="true">↗</span>
