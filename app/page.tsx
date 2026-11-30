@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, CalendarDays, Flower2, Heart, MapPin, Music2, Pause, Play } from "lucide-react";
+import { ArrowDown, CalendarDays, Flower2, Heart, MapPin, MessageCircle, Music2, Pause, Phone, Play } from "lucide-react";
 
 const WEDDING_DATE = new Date("2027-02-28T00:00:00+05:30");
 const MUSIC_URL = process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL || "/audio/RHTDM-Rain%20theme%20Base%20Boosted%20Music.mp3.mpeg";
@@ -691,6 +691,47 @@ export default function Home() {
           <button className="submit-rsvp" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Send your RSVP"} <Heart size={16} /></button>
           {rsvpStatus && <p className="rsvp-status form-wide" role="status">{rsvpStatus}</p>}
         </form>
+      </section>
+
+
+      <section className="contact-section" id="contact" aria-labelledby="contact-heading">
+        <div className="contact-inner">
+          <div className="contact-copy">
+            <p className="eyebrow">Here to help</p>
+            <h2 id="contact-heading">Need any <em>assistance?</em></h2>
+            <p>Our families would be happy to help you.</p>
+          </div>
+          <div className="contact-cards">
+            <div className="contact-card">
+              <div>
+                <h3>Bride&apos;s Family</h3>
+                <p>Mansi&apos;s Parents</p>
+              </div>
+              <div className="contact-actions" aria-label="Contact Mansi's family">
+                <a href="tel:+919873791296" aria-label="Call Mansi's family" title="Call">
+                  <Phone size={17} />
+                </a>
+                <a href="https://wa.me/919873791296" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mansi's family" title="WhatsApp">
+                  <MessageCircle size={18} />
+                </a>
+              </div>
+            </div>
+            <div className="contact-card">
+              <div>
+                <h3>Groom&apos;s Family</h3>
+                <p>Veral&apos;s Parents</p>
+              </div>
+              <div className="contact-actions" aria-label="Contact Veral's family">
+                <a href="tel:+917409302599" aria-label="Call Veral's family" title="Call">
+                  <Phone size={17} />
+                </a>
+                <a href="https://wa.me/917409302599" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Veral's family" title="WhatsApp">
+                  <MessageCircle size={18} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <GuidedAutoScroll />
